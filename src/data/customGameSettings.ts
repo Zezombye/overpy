@@ -646,11 +646,11 @@ export const customGameSettingsSchema: CustomGameSettingSchema =
                     "roleLimit": {
                         "values": {
                             "off": {
-                                "guid": "000000002C52",
+                                "guid": "000000005891",
                                 "en-US": "Off",
                                 "de-DE": "Aus",
                                 "es-ES": "Desactivado",
-                                "es-MX": "Desactivado",
+                                "es-MX": "No",
                                 "fr-FR": "Désactivé",
                                 "ja-JP": "OFF",
                                 "ko-KR": "비활성화",
@@ -7448,7 +7448,7 @@ export const customGameSettingsSchema: CustomGameSettingSchema =
                         "it-IT": "Off"
                     },
                     "afterMirrorMatch": {
-                        "guid": "000000002C54",
+                        "guid": "000000004123",
                         "en-US": "After A Mirror Match",
                         "de-DE": "Nach Hin- und Rückmatch",
                         "es-ES": "Después de una revancha",
@@ -7461,7 +7461,7 @@ export const customGameSettingsSchema: CustomGameSettingSchema =
                         "pt-BR": "Depois de uma partida espelhada",
                         "ru-RU": "После зеркального матча",
                         "th-TH": "หลังจบมิเรอร์แมตช์",
-                        "tr-TR": "Aynaya Karşı Maçtan Sonra",
+                        "tr-TR": "Yansıtma Maçından Sonra\n\n",
                         "zh-CN": "攻防轮换后",
                         "zh-TW": "在地圖輪流攻防一次之後"
                     },
