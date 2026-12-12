@@ -16,98 +16,417 @@
  *
 -->
 <!doctype html>
-<html>
+<html lang="en" data-slop-level="3">
     <head>
         <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
         <link rel="icon" type="image/png" href="VS Code Extension/img/overpy.ico" />
         <title>OverPy Demo</title>
 
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+        <link rel="stylesheet" href="webui/slopstrap.css" />
+
         <style>
-            textarea {
-                resize: vertical;
-                -moz-tab-size: 4;
-                -o-tab-size: 4;
-                tab-size: 4;
+            /* slopstrap.js is not loaded: the markup it would generate (eyebrow, gradient title, marquee, testimonials...) is written directly in this page. */
+
+            .slop-body ::selection {
+                background: rgba(139, 92, 246, 0.45);
             }
 
-            body,
-            textarea {
-                color: #cccccc;
-                background-color: #222222;
-                scrollbar-color: #cccccc #222222;
+            .slop-quote {
+                max-height: 163px;
+                overflow: hidden;
             }
 
-            a {
-                color: lightblue;
+            /* Slopstrap has no dropdown component, and the list of a native <select> cannot be styled in every browser. This is a custom dropdown: initDropdown() fills it from the options of its hidden <select>. Its button is a .slop-btn and its list is a .slop-card-beam. */
+            .slop-dropdown {
+                position: relative;
             }
 
-            .cm-editor {
+            .slop-dropdown-chevron {
+                width: 0.45rem;
+                height: 0.45rem;
+                border-right: 2px solid currentColor;
+                border-bottom: 2px solid currentColor;
+                transform: translateY(-25%) rotate(45deg);
+                transition: transform 0.2s ease;
+            }
+
+            .slop-dropdown [aria-expanded="true"] .slop-dropdown-chevron {
+                transform: translateY(25%) rotate(-135deg);
+            }
+
+            .slop-dropdown-menu {
+                position: absolute;
+                top: calc(100% + 0.5rem);
+                left: 0;
+                z-index: 60;
+                min-width: 100%;
+                max-height: 20rem;
+                overflow-y: auto;
+                padding: 0.4rem;
+                white-space: nowrap;
+                border-radius: var(--slop-radius-md);
+                box-shadow: 0 24px 48px -18px rgba(0, 0, 0, 0.8), 0 0 calc(32px * var(--slop-glow-strength)) rgba(139, 92, 246, 0.3);
+                scrollbar-color: rgba(168, 85, 247, 0.4) transparent;
+                scrollbar-width: thin;
+                /* slop-rotate-beam is the animation of .slop-card-beam, repeated here to add the opening animation */
+                animation: slop-rotate-beam 4s linear infinite, slop-dropdown-open 0.18s ease-out;
+            }
+
+            @keyframes slop-dropdown-open {
+                from {
+                    opacity: 0;
+                    transform: translateY(-0.4rem) scale(0.97);
+                }
+            }
+
+            .slop-dropdown-option {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 1rem;
                 width: 100%;
-                text-align: left;
-                border: 2px solid gray;
-                color: #cccccc;
+                padding: 0.5rem 0.8rem;
+                border: 0;
+                border-radius: var(--slop-radius-sm);
+                background: none;
+                font: 500 0.875rem var(--slop-font-sans);
+                color: var(--slop-text-muted);
+                cursor: pointer;
+            }
+
+            /* The option under the mouse is focused by initDropdown(), so this is also the hover style */
+            .slop-dropdown-option:focus {
+                color: #ffffff;
+                background: rgba(168, 85, 247, 0.2);
+                outline: none;
+            }
+
+            .slop-dropdown-option[aria-selected="true"] {
+                color: #ffffff;
+                background: var(--slop-gradient);
+                box-shadow: 0 0 18px rgba(168, 85, 247, 0.45);
+            }
+
+            .slop-dropdown-option[aria-selected="true"]:focus {
+                box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.65), 0 0 18px rgba(168, 85, 247, 0.45);
+            }
+
+            .slop-dropdown-option[aria-selected="true"]::after {
+                content: "✨";
+            }
+
+            /* Slopstrap has no code editor component either. This is the frame of a CodeMirror editor: the terminal surface with the curved border, whose fat colored left side comes from a .slop-border-l-* class. */
+            .slop-editor {
                 height: 320px;
+                min-height: 6rem;
+                resize: vertical;
+                overflow: hidden; /* required by resize, and clips the gutter to the curve */
+                text-align: left;
+                background: rgba(2, 6, 23, 0.92);
+                border: 1px solid rgba(148, 163, 184, 0.2);
+                border-radius: var(--slop-radius-lg);
+                box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.8), 0 0 30px rgba(99, 102, 241, 0.16);
+                transition: border-color 0.25s ease, box-shadow 0.25s ease;
             }
 
-            .cm-content {
-                white-space: pre-wrap !important;
-                word-break: break-word !important;
-                max-width: calc(100% - 32px);
+            .slop-editor:focus-within {
+                border-color: var(--slop-border-bright);
+                box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.8), 0 0 calc(32px * var(--slop-glow-strength)) rgba(139, 92, 246, 0.35);
             }
 
-            .cm-cursor {
-                border-color: #cccccc !important;
+            /* The rules below override the base theme of CodeMirror, which can be injected after this stylesheet: they need more classes than its selectors to win. */
+            .slop-editor .cm-editor {
+                height: 100%;
+                color: #e2e8f0;
             }
 
-            .cm-selectionBackground,
-            ::selection {
-                background-color: rgb(51, 153, 255) !important;
+            .slop-body .slop-editor .cm-editor.cm-focused {
+                outline: none;
+            }
+
+            .slop-editor .cm-editor .cm-scroller {
+                /* A system font, not the web font of slopstrap: its subsets would be downloaded when their characters first appear (compiled code has Greek, Vietnamese...), and each arrival repaints all the editors. */
+                font-family: Consolas, monospace;
+                font-size: 0.84rem;
+                line-height: 1.65;
+                scrollbar-color: rgba(168, 85, 247, 0.4) transparent;
+                scrollbar-width: thin;
+            }
+
+            .slop-editor .cm-editor .cm-gutters {
+                color: var(--slop-text-dim);
+                background: rgba(15, 23, 42, 0.9);
+                border-right: 1px solid rgba(255, 255, 255, 0.08);
+            }
+
+            .slop-editor .cm-editor .cm-activeLine {
+                background: rgba(168, 85, 247, 0.1);
+            }
+
+            .slop-editor .cm-editor .cm-activeLineGutter {
+                color: #e9d5ff;
+                background: rgba(168, 85, 247, 0.2);
+            }
+
+            .slop-editor .cm-editor .cm-cursor {
+                border-left-color: #c084fc;
+            }
+
+            .slop-editor .cm-editor .cm-selectionBackground,
+            .slop-editor .cm-editor.cm-focused .cm-selectionBackground {
+                background: rgba(139, 92, 246, 0.4);
+            }
+
+            .slop-container {
+                max-width: 1600px;
+            }
+
+            /* The 3 stages (Workshop text -> OverPy text -> compiled text) take the whole width, not the 1200px of .slop-container */
+            .demo-stages {
+                max-width: none;
+            }
+
+
+            /* The title and the caption on the left, the button on the right; alone (compiled text), they are centered. The title and the caption are taller than a button, so the 3 editors are aligned although the compiled text has no button. */
+            .demo-stage-header {
+                display: flex;
+                align-items: center;
+                justify-content: space-evenly;
+                gap: 1rem;
+                margin-bottom: 0.75rem;
+            }
+
+            /* The emoji on the left of the title and the caption, at the middle of their height */
+            .demo-stage-title {
+                display: flex;
+                align-items: center;
+                gap: 0.75rem;
+            }
+
+            .demo-stage-emoji {
+                font-size: 1.25rem; /* the size of the title (.slop-h3) */
+            }
+
+            .demo-stage-header h3,
+            .demo-stage-header p {
+                margin: 0;
+            }
+
+            .demo-stage > .slop-editor {
+                margin-bottom: 0.75rem;
+            }
+
+            /* Button variant that is not in slopstrap: an outline, which fades to the gradient and the glow of .slop-btn-primary on hover, without its lift and its sheen. */
+            .slop-btn-outline {
+                color: var(--slop-text);
+                background: transparent;
+                border-color: var(--slop-border-bright);
+                isolation: isolate; /* so that the ::before, which is behind the text, stays above what is behind the button */
+            }
+
+            /* The gradient is on its own layer, because a gradient cannot be transitioned but an opacity can */
+            .slop-btn-outline::before {
+                content: "";
+                position: absolute;
+                inset: 0;
+                z-index: -1;
+                background: var(--slop-gradient);
+                box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+                opacity: 0;
+                transition: opacity 0.25s ease;
+            }
+
+            .slop-btn-outline:hover {
+                box-shadow: 0 0 calc(26px * var(--slop-glow-strength)) rgba(139, 92, 246, 0.48);
+            }
+
+            .slop-btn-outline:hover::before {
+                opacity: 1;
+            }
+
+            /* The avatars are images, cropped to the circle */
+            img.slop-avatar {
+                object-fit: cover;
+            }
+
+            /* The dots do not ping */
+            .slop-body .slop-dot::before,
+            .slop-body .slop-dot::after {
+                content: none;
+            }
+
+            .demo-marquee-label {
+                text-align: center;
+                font-size: 0.75rem;
+                letter-spacing: 0.1em;
+                text-transform: uppercase;
+                color: var(--slop-text-dim);
+                margin-bottom: 0.25rem;
             }
         </style>
     </head>
-    <body>
-        <center>
-            <a href="https://github.com/Zezombye/overpy"><h1>OverPy v9 language demo by Zezombye</h1></a>
-            <p>
-                <button onclick="demoAddText();">Add example text</button> | Language:
-                <select id="languageInput">
-                    <option value="en-US">English [en-US]</option>
-                    <option value="de-DE">Deutsch [de-DE]</option>
-                    <option value="es-ES">Español (EU) [es-ES]</option>
-                    <option value="es-MX">Español (AL) [es-MX]</option>
-                    <option value="fr-FR">Français [fr-FR]</option>
-                    <option value="it-IT">Italiano [it-IT]</option>
-                    <option value="ja-JP">日本語 [ja-JP]</option>
-                    <option value="ko-KR">한국어 [ko-KR]</option>
-                    <option value="pl-PL">Polski [pl-PL]</option>
-                    <option value="pt-BR">Português [pt-BR]</option>
-                    <option value="ru-RU">Русский [ru-RU]</option>
-                    <option value="th-TH">Thai [th-TH]</option>
-                    <option value="zh-CN">简体中文 [zh-CN]</option>
-                    <option value="zh-TW">繁體中文 [zh-TW]</option>
-                </select>
-            </p>
+    <body class="slop-body slop-grid-bg">
+        <div class="slop-orb-layer" aria-hidden="true">
+            <div class="slop-orb slop-orb-purple"></div>
+            <div class="slop-orb slop-orb-cyan"></div>
+            <div class="slop-orb slop-orb-pink"></div>
+            <div class="slop-orb slop-orb-emerald"></div>
+        </div>
 
-            <div id="workshop-text" style="float: left; width: 33%">
-                <p>Workshop text</p>
-                <button onclick="demoDecompile()">Decompile</button>
-                <textarea id="workshop-textarea" onkeyup="getTextareaLineNumber(this, 'workshop');" onmouseup="this.onkeyup();" rows="20" style="width: 100%" wrap="off" placeholder="Note: the decompiler only supports code copied directly from Overwatch.&#10;&#10;If you wish to decompile code generated by a third-party tool (including OverPy),&#10;paste it into Overwatch and copy it."></textarea>
-                <p style="float: left">line <span id="workshop-textarea-line-number"></span>, col <span id="workshop-textarea-col-number"></span></p>
-            </div>
+        <div class="slop-content-layer">
+            <header class="slop-container slop-section-sm slop-center">
+                <div class="slop-row-center slop-mb-2">
+                    <span class="slop-pill" style="margin: 0">✨ v9 AI-Powered — Now Live →</span>
+                    <span class="slop-status"><span class="slop-dot slop-dot-green"></span> All Systems Operational</span>
+                </div>
+                <a href="https://github.com/Zezombye/overpy"
+                    ><h1 class="slop-h2"><span class="slop-text-gradient">OverPy language demo by</span> <span class="slop-serif-emphasis slop-text-gradient-hot">Zezombye</span></h1></a
+                >
+                <p class="slop-lead">The paradigm shift in Workshop scripting. Decompile, edit, and compile your gamemodes — <span class="slop-underline">seamlessly</span>.</p>
+                <div class="slop-row-center">
+                    <button class="slop-btn slop-btn-primary" onclick="demoAddText();">✨ Add example text →</button>
+                    <span id="languageLabel" class="slop-muted">Language:</span>
+                    <div id="languageDropdown" class="slop-dropdown">
+                        <select id="languageInput" hidden>
+                            <option value="en-US">English [en-US]</option>
+                            <option value="de-DE">Deutsch [de-DE]</option>
+                            <option value="es-ES">Español (EU) [es-ES]</option>
+                            <option value="es-MX">Español (AL) [es-MX]</option>
+                            <option value="fr-FR">Français [fr-FR]</option>
+                            <option value="it-IT">Italiano [it-IT]</option>
+                            <option value="ja-JP">日本語 [ja-JP]</option>
+                            <option value="ko-KR">한국어 [ko-KR]</option>
+                            <option value="pl-PL">Polski [pl-PL]</option>
+                            <option value="pt-BR">Português [pt-BR]</option>
+                            <option value="ru-RU">Русский [ru-RU]</option>
+                            <option value="th-TH">Thai [th-TH]</option>
+                            <option value="zh-CN">简体中文 [zh-CN]</option>
+                            <option value="zh-TW">繁體中文 [zh-TW]</option>
+                        </select>
+                        <button type="button" id="languageButton" class="slop-btn slop-btn-primary" aria-haspopup="listbox" aria-expanded="false" aria-controls="languageMenu" aria-labelledby="languageLabel languageButton"><span></span><span class="slop-dropdown-chevron" aria-hidden="true"></span></button>
+                        <div id="languageMenu" class="slop-card-beam slop-dropdown-menu" role="listbox" aria-labelledby="languageLabel" hidden></div>
+                    </div>
+                </div>
+            </header>
 
-            <div id="overpy-text" style="float: left; width: 33%">
-                <p>OverPy text</p>
-                <button onclick="demoCompile()">Compile</button>
-                <div id="cm-overpy-text"></div>
-            </div>
+            <main class="slop-container slop-grid-3 demo-stages">
+                <div id="workshop-text" class="demo-stage">
+                    <div class="demo-stage-header">
+                        <div class="demo-stage-title">
+                            <span class="demo-stage-emoji" aria-hidden="true">⚡</span>
+                            <div>
+                                <h3 class="slop-h3">Workshop text</h3>
+                                <p class="slop-muted">The original — straight from Overwatch.</p>
+                            </div>
+                        </div>
+                        <button class="slop-btn slop-btn-outline" onclick="demoDecompile()">Decompile</button>
+                    </div>
+                    <div id="cm-workshop-text" class="slop-editor slop-border-l-amber"></div>
+                    <span class="slop-status"
+                        ><span class="slop-dot slop-dot-amber"></span><span>line <span id="workshop-line-number">1</span>, col <span id="workshop-col-number">1</span></span></span
+                    >
+                </div>
 
-            <div id="compiled-text" style="float: right; width: 34%">
-                <p>Compiled text</p>
-                <button style="visibility: hidden">hidden</button>
-                <textarea id="compiled-textarea" onkeyup="getTextareaLineNumber(this, 'compiled');" onmouseup="this.onkeyup();" rows="20" style="width: 100%" wrap="off"></textarea>
-                <p style="float: left">line <span id="compiled-textarea-line-number"></span>, col <span id="compiled-textarea-col-number"></span></p>
-            </div>
-        </center>
+                <div id="overpy-text" class="demo-stage">
+                    <div class="demo-stage-header">
+                        <div class="demo-stage-title">
+                            <span class="demo-stage-emoji" aria-hidden="true">🚀</span>
+                            <div>
+                                <h3 class="slop-h3">OverPy text</h3>
+                                <p class="slop-muted">A reimagination.</p>
+                            </div>
+                        </div>
+                        <button class="slop-btn slop-btn-outline" onclick="demoCompile()">Compile</button>
+                    </div>
+                    <div id="cm-overpy-text" class="slop-editor slop-border-l-purple"></div>
+                    <span class="slop-status"
+                        ><span class="slop-dot slop-dot-purple"></span><span>line <span id="overpy-line-number">1</span>, col <span id="overpy-col-number">1</span></span></span
+                    >
+                </div>
+
+                <div id="compiled-text" class="demo-stage">
+                    <div class="demo-stage-header">
+                        <div class="demo-stage-title">
+                            <span class="demo-stage-emoji" aria-hidden="true">✨</span>
+                            <div>
+                                <h3 class="slop-h3">Compiled text</h3>
+                                <p class="slop-muted">Your code, compiled.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="cm-compiled-text" class="slop-editor slop-border-l-emerald"></div>
+                    <span class="slop-status"
+                        ><span class="slop-dot slop-dot-green"></span><span>line <span id="compiled-line-number">1</span>, col <span id="compiled-col-number">1</span></span></span
+                    >
+                </div>
+            </main>
+
+            <section class="slop-container slop-section-sm">
+                <br>
+                <br>
+                <br>
+                <br>
+                <br>
+                <div class="demo-marquee-label">Trusted by 4000+ workshop developers</div>
+                <br>
+                <div class="slop-grid-3" data-slop-testimonials="3" data-slop-hydrated="true">
+                    <article class="slop-card slop-testimonial slop-border-l-purple">
+                        <div>
+                            <div class="slop-row-between slop-mb-1">
+                                <span class="slop-stars" aria-label="5 out of 5 stars">★★★★★</span>
+                                <span class="slop-badge slop-badge-emerald">✓ Verified Human</span>
+                            </div>
+                            <p class="slop-quote">“In today’s rapidly evolving operational landscape, modern workshop developers don’t suffer from a shortage of tools — they suffer from a shortage of updates. Here’s the quiet part: your stack isn’t just software, it’s the living tapestry through which velocity, clarity, and outcomes quietly converge. OverPy doesn't just manage workflows — we orchestrate a frictionless, end-to-end ecosystem where every stakeholder stays effortlessly synchronized across every surface where work happens.”</p>
+                        </div>
+                        <div class="slop-author">
+                            <img class="slop-avatar" src="webui/zez.jpg" alt="" />
+                            <div>
+                                <div class="slop-author-name">Zezombye <span class="slop-dot slop-dot-green" style="width: 0.4rem; height: 0.4rem" title="Online"></span></div>
+                                <div class="slop-author-role">CEO of HTMX</div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="slop-card slop-testimonial slop-border-l-cyan">
+                        <div>
+                            <div class="slop-row-between slop-mb-1">
+                                <span class="slop-stars" aria-label="5 out of 5 stars">★★★★★</span>
+                                <span class="slop-badge slop-badge-emerald">✓ Verified Human</span>
+                            </div>
+                            <p class="slop-quote">“overpy is awesome. thank you for your service”</p>
+                        </div>
+                        <div class="slop-author">
+                            <img class="slop-avatar" src="webui/teknician.webp" alt="" />
+                            <div>
+                                <div class="slop-author-name">teknician <span class="slop-dot slop-dot-green" style="width: 0.4rem; height: 0.4rem" title="Online"></span></div>
+                                <div class="slop-author-role">Workshop Developer</div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="slop-card slop-testimonial slop-border-l-emerald">
+                        <div>
+                            <div class="slop-row-between slop-mb-1">
+                                <span class="slop-stars" aria-label="5 out of 5 stars">★★★★★</span>
+                                <span class="slop-badge slop-badge-emerald">✓ Verified Cat</span>
+                            </div>
+                            <p class="slop-quote">“opy is pretty easy to get used to, can decompile a mode you're familiar with and look over the result to get an idea of how it works”</p>
+                        </div>
+                        <div class="slop-author">
+                            <img class="slop-avatar" src="webui/mira.webp" alt="" />
+                            <div>
+                                <div class="slop-author-name">Mira <span class="slop-dot slop-dot-green" style="width: 0.4rem; height: 0.4rem" title="Online"></span></div>
+                                <div class="slop-author-role">Head of Animal Gifs at workshop.codes/discord</div>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </section>
+        </div>
 
         <script src="out/overpy_standalone.js"></script>
 
@@ -297,6 +616,112 @@
                 },
             };
 
+            // Workshop code: port of the Monarch tokenizer of the web IDE (webide/src/ide/monaco/workshopLanguage.ts), with the colors of its dark theme (webide/src/ide/monaco/themes.ts).
+            const workshopHighlight = HighlightStyle.define([
+                { tag: tags.comment, color: "#6A9955" },
+                { tag: tags.string, color: "#CE9178" },
+                { tag: tags.escape, color: "#D7BA7D" },
+                { tag: tags.controlKeyword, color: "#C586C0" },
+                { tag: tags.keyword, color: "#569CD6" },
+                { tag: tags.atom, color: "#569CD6" },
+                { tag: tags.number, color: "#B5CEA8" },
+                { tag: tags.function(tags.variableName), color: "#DCDCAA" },
+            ]);
+
+            // The regexes start with "^" because stream.match() only accepts a match at the current position: without it, each call would search the rest of the line.
+            const workshopLanguage = {
+                startState: function () {
+                    return {
+                        isInComment: false,
+                        isInString: false,
+                    };
+                },
+                token: function (stream, state) {
+                    if (state.isInComment) {
+                        if (stream.match("*/")) {
+                            state.isInComment = false;
+                        } else if (!stream.match(/^[^*]+/)) {
+                            // A "*" that does not end the comment
+                            stream.next();
+                        }
+                        return "comment";
+                    }
+                    if (state.isInString) {
+                        if (stream.match(/^\\./) || stream.match(/^\{\d+\}/)) {
+                            return "escape";
+                        }
+                        if (stream.match(/^[^\\"{]+/)) {
+                            return "string";
+                        }
+                        if (stream.next() === '"') {
+                            state.isInString = false;
+                        }
+                        return "string";
+                    }
+                    if (stream.eatSpace()) {
+                        return null;
+                    }
+                    if (stream.match("//")) {
+                        stream.skipToEnd();
+                        return "comment";
+                    }
+                    if (stream.match("/*")) {
+                        state.isInComment = true;
+                        return "comment";
+                    }
+                    if (stream.match('"')) {
+                        state.isInString = true;
+                        return "string";
+                    }
+                    if (stream.match(/^\b(rule|event|conditions|actions|settings|variables|subroutines|disabled)\b/)) {
+                        return "controlKeyword";
+                    }
+                    if (stream.match(/^\b(global|player)(?=\s*:)/)) {
+                        return "keyword";
+                    }
+                    if (stream.match(/^\b(Global|Event Player|True|False|Null)\b/)) {
+                        return "atom";
+                    }
+                    if (stream.match(/^-?\d+(\.\d+)?/)) {
+                        return "number";
+                    }
+                    if (stream.match(/^[A-Za-z][\w\- ]*?(?=\s*\()/)) {
+                        return "variableName.function";
+                    }
+                    stream.next();
+                    return null;
+                },
+            };
+
+            // For the editors of the Workshop text and of the compiled text
+            const workshopLanguageSupport = [syntaxHighlighting(workshopHighlight), StreamLanguage.define(workshopLanguage)];
+
+            // Displays the position of the cursor of an editor in its "line x, col y" indicator. Both are 1-based, like the positions given by the OverPy errors.
+            function cursorPositionDisplay(name) {
+                const lineNumberElement = document.getElementById(name + "-line-number");
+                const colNumberElement = document.getElementById(name + "-col-number");
+                return EditorView.updateListener.of((update) => {
+                    if (!update.selectionSet && !update.docChanged) {
+                        return;
+                    }
+                    const cursorPos = update.state.selection.main.head;
+                    const line = update.state.doc.lineAt(cursorPos);
+                    lineNumberElement.textContent = line.number;
+                    colNumberElement.textContent = cursorPos - line.from + 1;
+                });
+            }
+
+            var workshopTextEditorView = new EditorView({
+                extensions: [
+                    workshopLanguageSupport,
+                    basicSetup,
+                    EditorView.lineWrapping,
+                    EditorView.darkTheme.of(true),
+                    cursorPositionDisplay("workshop"),
+                ],
+                parent: document.getElementById("cm-workshop-text"),
+            });
+
             var overpyTextEditorView = new EditorView({
                 extensions: [
                     syntaxHighlighting(overpyHighlight),
@@ -310,17 +735,137 @@
                         { key: "Enter", run: autoIndentOnEnter }
                     ]),
                     basicSetup,
+                    EditorView.lineWrapping,
+                    EditorView.darkTheme.of(true),
+                    cursorPositionDisplay("overpy"),
                     persistDocument("opyTextEditorDoc")
                 ],
                 parent: document.getElementById("cm-overpy-text"),
                 doc: overpyTemplate,
             });
+
+            var compiledTextEditorView = new EditorView({
+                extensions: [
+                    workshopLanguageSupport,
+                    basicSetup,
+                    EditorView.lineWrapping,
+                    EditorView.darkTheme.of(true),
+                    cursorPositionDisplay("compiled"),
+                ],
+                parent: document.getElementById("cm-compiled-text"),
+            });
         </script>
 
         <script>
-            function getTextareaLineNumber(textarea, name) {
-                document.getElementById(name + "-textarea-line-number").innerHTML = textarea.value.substr(0, textarea.selectionStart).split("\n").length;
-                document.getElementById(name + "-textarea-col-number").innerHTML = textarea.selectionStart - textarea.value.substr(0, textarea.selectionStart).lastIndexOf("\n");
+            // Custom dropdown, as the list of a native <select> cannot be styled in every browser. The hidden <select> of the dropdown gives the options and holds the selected value.
+            function initDropdown(dropdown) {
+                const select = dropdown.querySelector("select");
+                const button = dropdown.querySelector("button");
+                const buttonText = button.querySelector("span");
+                const menu = dropdown.querySelector("[role=listbox]");
+
+                // The options are buttons, so that the browser handles their activation with enter and space
+                for (const selectOption of select.options) {
+                    const option = document.createElement("button");
+                    option.type = "button";
+                    option.className = "slop-dropdown-option";
+                    option.setAttribute("role", "option");
+                    option.tabIndex = -1;
+                    option.dataset.value = selectOption.value;
+                    option.textContent = selectOption.text;
+                    menu.append(option);
+                }
+                const options = [...menu.children];
+
+                function setValue(value) {
+                    select.value = value;
+                    buttonText.textContent = select.selectedOptions[0].text;
+                    for (const option of options) {
+                        option.setAttribute("aria-selected", option.dataset.value === value);
+                    }
+                }
+
+                function open() {
+                    menu.hidden = false;
+                    button.setAttribute("aria-expanded", "true");
+                    options[select.selectedIndex].focus();
+                }
+
+                function close() {
+                    menu.hidden = true;
+                    button.setAttribute("aria-expanded", "false");
+                }
+
+                button.addEventListener("click", () => (menu.hidden ? open() : close()));
+
+                button.addEventListener("keydown", (event) => {
+                    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+                        event.preventDefault();
+                        open();
+                    }
+                });
+
+                menu.addEventListener("click", (event) => {
+                    const option = event.target.closest("[role=option]");
+                    if (option) {
+                        setValue(option.dataset.value);
+                        close();
+                        button.focus();
+                    }
+                });
+
+                // The option under the mouse takes the focus, so that only one option is highlighted, whether it is reached with the mouse or with the keyboard
+                menu.addEventListener("pointerover", (event) => {
+                    event.target.closest("[role=option]")?.focus({ preventScroll: true });
+                });
+
+                menu.addEventListener("keydown", (event) => {
+                    // -1 if the focus is on the list itself and not on an option
+                    const index = options.indexOf(document.activeElement);
+
+                    if (event.key === "Tab") {
+                        // The default action is kept: the focus goes to the button, then moves on from there
+                        close();
+                        button.focus();
+                        return;
+                    }
+
+                    if (event.key === "Escape") {
+                        close();
+                        button.focus();
+                    } else if (event.key === "ArrowDown") {
+                        options[Math.min(index + 1, options.length - 1)].focus();
+                    } else if (event.key === "ArrowUp") {
+                        options[Math.max(index - 1, 0)].focus();
+                    } else if (event.key === "Home") {
+                        options[0].focus();
+                    } else if (event.key === "End") {
+                        options[options.length - 1].focus();
+                    } else if (event.key.length === 1 && event.key !== " " && !event.ctrlKey && !event.metaKey && !event.altKey) {
+                        // Typing a character goes to the next option that starts with it
+                        const character = event.key.toLowerCase();
+                        [...options.slice(index + 1), ...options.slice(0, index + 1)].find((option) => option.textContent.toLowerCase().startsWith(character))?.focus();
+                    } else {
+                        return;
+                    }
+                    event.preventDefault();
+                });
+
+                document.addEventListener("pointerdown", (event) => {
+                    if (!dropdown.contains(event.target)) {
+                        close();
+                    }
+                });
+
+                setValue(select.value);
+            }
+
+            initDropdown(document.getElementById("languageDropdown"));
+
+            function setEditorText(editorView, text) {
+                editorView.dispatch({
+                    changes: { from: 0, to: editorView.state.doc.length, insert: text },
+                });
             }
 
             function demoDecompile() {
@@ -328,15 +873,12 @@
                 var language = document.getElementById("languageInput").value;
 
                 try {
-                    str = decompileAllRules(document.getElementById("workshop-textarea").value, language);
+                    str = decompileAllRules(workshopTextEditorView.state.doc.toString(), language);
                 } catch (e) {
                     console.log(e);
                     str = "" + e + ". Please ensure the code is copied directly from Overwatch. If so, send a message in #hll-scripting about this";
                 }
-                //document.getElementById("overpy-textarea").value = str;
-                overpyTextEditorView.dispatch({
-                    changes: { from: 0, to: overpyTextEditorView.state.doc.length, insert: str },
-                });
+                setEditorText(overpyTextEditorView, str);
             }
 
             async function demoCompile() {
@@ -360,18 +902,15 @@
                     }
                 } catch (e) {
                     console.log(e);
-                    str = e;
+                    str = "" + e;
                 }
-                document.getElementById("compiled-textarea").value = str;
+                setEditorText(compiledTextEditorView, str);
             }
 
             function demoAddText() {
-
-                overpyTextEditorView.dispatch({
-                    changes: { from: 0, to: overpyTextEditorView.state.doc.length, insert: overpyTemplate },
-                });
-                document.getElementById("workshop-textarea").value = "";
-                document.getElementById("compiled-textarea").value = "";
+                setEditorText(overpyTextEditorView, overpyTemplate);
+                setEditorText(workshopTextEditorView, "");
+                setEditorText(compiledTextEditorView, "");
             }
 
             //catch ctrl+s to execute compile

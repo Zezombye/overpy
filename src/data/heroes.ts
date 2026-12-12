@@ -3902,6 +3902,18 @@ export const heroKw = (
             "en-US": "Deliverance",
         }
     },
+    "hudson": {
+        "en-US": "Hudson",
+        "ability1": {
+            "en-US": "High Line",
+        },
+        "ability2": {
+            "en-US": "Roughhouse",
+        },
+        "ultimate": {
+            "en-US": "Lights Out",
+        }
+    }
 }
 //end-json
 ) satisfies Record<string, HeroData>;
