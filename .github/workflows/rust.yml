@@ -1,0 +1,100 @@
+name: OverPy Rust port
+on:
+    push:
+        branches:
+            - master
+        paths:
+            - "rust/**"
+            - "src/tests/**"
+            - ".github/workflows/rust.yml"
+    pull_request:
+        paths:
+            - "rust/**"
+            - "src/tests/**"
+            - ".github/workflows/rust.yml"
+
+defaults:
+    run:
+        working-directory: rust
+        shell: bash
+
+jobs:
+    test:
+        strategy:
+            fail-fast: false
+            matrix:
+                os: [ubuntu-latest, windows-latest, macos-latest]
+        runs-on: ${{ matrix.os }}
+        steps:
+            - name: Checkout
+              uses: actions/checkout@v7
+
+            - name: Install Rust
+              run: rustup update stable --no-self-update && rustup default stable
+
+            # Unit tests + the regression tests against src/tests (compilation and decompilation fixtures)
+            - name: Test
+              run: cargo test --release
+
+    build:
+        needs: test
+        strategy:
+            fail-fast: false
+            matrix:
+                include:
+                    - os: windows-latest
+                      target: x86_64-pc-windows-msvc
+                      artifact: overpy-windows-x64.exe
+                      file: overpy.exe
+                    - os: ubuntu-latest
+                      # Statically linked: runs on any Linux distribution
+                      target: x86_64-unknown-linux-musl
+                      artifact: overpy-linux-x64
+                      file: overpy
+                      setup: sudo apt-get update && sudo apt-get install -y musl-tools
+                    - os: macos-latest
+                      target: aarch64-apple-darwin
+                      artifact: overpy-macos-arm64
+                      file: overpy
+                    - os: ubuntu-latest
+                      target: wasm32-unknown-unknown
+                      artifact: overpy.wasm
+                      file: overpy.wasm
+                      wasm: true
+        runs-on: ${{ matrix.os }}
+        steps:
+            - name: Checkout
+              uses: actions/checkout@v7
+
+            - name: Install Rust
+              run: |
+                  rustup update stable --no-self-update && rustup default stable
+                  rustup target add ${{ matrix.target }}
+
+            - name: Setup
+              if: ${{ matrix.setup }}
+              run: ${{ matrix.setup }}
+
+            - name: Build CLI
+              if: ${{ !matrix.wasm }}
+              run: cargo build --release --target ${{ matrix.target }}
+
+            - name: Build WebAssembly module
+              if: ${{ matrix.wasm }}
+              run: cargo rustc --release --lib --crate-type cdylib --target ${{ matrix.target }}
+
+            # Runs the src/tests fixtures through the WebAssembly module with Node (preinstalled on the runners)
+            - name: Test WebAssembly module
+              if: ${{ matrix.wasm }}
+              run: node wasm/test.mjs
+
+            - name: Rename artifact
+              run: cp "target/${{ matrix.target }}/release/${{ matrix.file }}" "${{ matrix.artifact }}"
+
+            - name: Upload artifact
+              uses: actions/upload-artifact@v4
+              with:
+                  name: ${{ matrix.artifact }}
+                  path: |
+                      rust/${{ matrix.artifact }}
+                      ${{ matrix.wasm && 'rust/wasm/overpy.mjs' || '' }}

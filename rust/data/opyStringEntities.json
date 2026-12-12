@@ -1,0 +1,406 @@
+{
+ "opyStringEntities": {
+  "copyright": {
+   "codepoint": 169,
+   "description": {
+    "en-US": "The copyright sign."
+   }
+  },
+  "registered": {
+   "codepoint": 174,
+   "description": {
+    "en-US": "The registered sign."
+   }
+  },
+  "macron": {
+   "codepoint": 175,
+   "description": {
+    "en-US": "A \"macron\" (overline)."
+   }
+  },
+  "middle_dot": {
+   "codepoint": 183,
+   "description": {
+    "en-US": "The middle dot."
+   }
+  },
+  "zero_width_space": {
+   "codepoint": 173,
+   "description": {
+    "en-US": "A zero-width space."
+   }
+  },
+  "horizontal_bar": {
+   "codepoint": 8213,
+   "description": {
+    "en-US": "A horizontal bar."
+   }
+  },
+  "reference_mark": {
+   "codepoint": 8251,
+   "description": {
+    "en-US": "The reference mark (used in Japanese)."
+   }
+  },
+  "asterism": {
+   "codepoint": 8258,
+   "description": {
+    "en-US": "An asterism (used in typography)."
+   }
+  },
+  "left_arrow": {
+   "codepoint": 8592,
+   "description": {
+    "en-US": "A left-pointing arrow."
+   }
+  },
+  "up_arrow": {
+   "codepoint": 8593,
+   "description": {
+    "en-US": "An up-pointing arrow."
+   }
+  },
+  "right_arrow": {
+   "codepoint": 8594,
+   "description": {
+    "en-US": "A right-pointing arrow."
+   }
+  },
+  "down_arrow": {
+   "codepoint": 8595,
+   "description": {
+    "en-US": "A down-pointing arrow."
+   }
+  },
+  "horizontal_arrow": {
+   "codepoint": 8596,
+   "description": {
+    "en-US": "An arrow pointing left and right."
+   }
+  },
+  "vertical_arrow": {
+   "codepoint": 8597,
+   "description": {
+    "en-US": "An arrow pointing up and down."
+   }
+  },
+  "top_left_arrow": {
+   "codepoint": 8598,
+   "description": {
+    "en-US": "An arrow pointing to the top left."
+   }
+  },
+  "top_right_arrow": {
+   "codepoint": 8599,
+   "description": {
+    "en-US": "An arrow pointing to the top right."
+   }
+  },
+  "bottom_right_arrow": {
+   "codepoint": 8600,
+   "description": {
+    "en-US": "An arrow pointing to the bottom right."
+   }
+  },
+  "bottom_left_arrow": {
+   "codepoint": 8601,
+   "description": {
+    "en-US": "An arrow pointing to the bottom left."
+   }
+  },
+  "right_double_arrow": {
+   "codepoint": 8658,
+   "description": {
+    "en-US": "A right-pointing double arrow."
+   }
+  },
+  "horizontal_double_arrow": {
+   "codepoint": 8660,
+   "description": {
+    "en-US": "A double arrow pointing left and right."
+   }
+  },
+  "infinity": {
+   "codepoint": 8734,
+   "description": {
+    "en-US": "The infinity symbol."
+   }
+  },
+  "fullwidth_block": {
+   "codepoint": 9618,
+   "description": {
+    "en-US": "A fullwidth semi-transparent block (medium shade)."
+   }
+  },
+  "black_square": {
+   "codepoint": 9632,
+   "description": {
+    "en-US": "A black square."
+   }
+  },
+  "white_square": {
+   "codepoint": 9633,
+   "description": {
+    "en-US": "A white square."
+   }
+  },
+  "square_in_square": {
+   "codepoint": 9635,
+   "description": {
+    "en-US": "A black square inside a white square."
+   }
+  },
+  "square_horizontal_lines": {
+   "codepoint": 9636,
+   "description": {
+    "en-US": "A square with horizontal lines."
+   }
+  },
+  "square_vertical_lines": {
+   "codepoint": 9637,
+   "description": {
+    "en-US": "A square with vertical lines."
+   }
+  },
+  "square_grid_lines": {
+   "codepoint": 9638,
+   "description": {
+    "en-US": "A square with horizontal and vertical lines."
+   }
+  },
+  "square_top_left_bottom_right_lines": {
+   "codepoint": 9639,
+   "description": {
+    "en-US": "A square with lines going from top left to bottom right."
+   }
+  },
+  "square_top_right_bottom_left_lines": {
+   "codepoint": 9640,
+   "description": {
+    "en-US": "A square with lines going from top right to bottom left."
+   }
+  },
+  "square_diagonal_lines": {
+   "codepoint": 9641,
+   "description": {
+    "en-US": "A square with diagonal lines."
+   }
+  },
+  "up_black_triangle": {
+   "codepoint": 9650,
+   "description": {
+    "en-US": "A black triangle pointing up."
+   }
+  },
+  "up_white_triangle": {
+   "codepoint": 9651,
+   "description": {
+    "en-US": "A white triangle pointing up."
+   }
+  },
+  "right_black_triangle": {
+   "codepoint": 9654,
+   "description": {
+    "en-US": "A black triangle pointing right."
+   }
+  },
+  "right_white_triangle": {
+   "codepoint": 9655,
+   "description": {
+    "en-US": "A white triangle pointing right."
+   }
+  },
+  "down_black_triangle": {
+   "codepoint": 9660,
+   "description": {
+    "en-US": "A black triangle pointing down."
+   }
+  },
+  "down_white_triangle": {
+   "codepoint": 9661,
+   "description": {
+    "en-US": "A white triangle pointing down."
+   }
+  },
+  "left_black_triangle": {
+   "codepoint": 9664,
+   "description": {
+    "en-US": "A black triangle pointing left."
+   }
+  },
+  "left_white_triangle": {
+   "codepoint": 9665,
+   "description": {
+    "en-US": "A white triangle pointing left."
+   }
+  },
+  "black_diamond": {
+   "codepoint": 9670,
+   "description": {
+    "en-US": "A black diamond."
+   }
+  },
+  "white_diamond": {
+   "codepoint": 9671,
+   "description": {
+    "en-US": "A white diamond."
+   }
+  },
+  "diamond_in_diamond": {
+   "codepoint": 9672,
+   "description": {
+    "en-US": "A black diamond inside a white diamond."
+   }
+  },
+  "white_circle": {
+   "codepoint": 9675,
+   "description": {
+    "en-US": "A white circle."
+   }
+  },
+  "black_circle": {
+   "codepoint": 9679,
+   "description": {
+    "en-US": "A black circle."
+   }
+  },
+  "black_star": {
+   "codepoint": 9733,
+   "description": {
+    "en-US": "A black star."
+   }
+  },
+  "white_star": {
+   "codepoint": 9734,
+   "description": {
+    "en-US": "A white star."
+   }
+  },
+  "black_phone": {
+   "codepoint": 9742,
+   "description": {
+    "en-US": "A black phone."
+   }
+  },
+  "white_phone": {
+   "codepoint": 9743,
+   "description": {
+    "en-US": "A white phone."
+   }
+  },
+  "left_hand": {
+   "codepoint": 9756,
+   "description": {
+    "en-US": "A hand pointing left."
+   }
+  },
+  "right_hand": {
+   "codepoint": 9758,
+   "description": {
+    "en-US": "A hand pointing right."
+   }
+  },
+  "female": {
+   "codepoint": 9792,
+   "description": {
+    "en-US": "The female sign."
+   }
+  },
+  "male": {
+   "codepoint": 9794,
+   "description": {
+    "en-US": "The male sign."
+   }
+  },
+  "black_spades": {
+   "codepoint": 9824,
+   "description": {
+    "en-US": "The black 'spades' icon."
+   }
+  },
+  "white_heart": {
+   "codepoint": 9825,
+   "description": {
+    "en-US": "A white heart."
+   }
+  },
+  "black_clubs": {
+   "codepoint": 9827,
+   "description": {
+    "en-US": "The black 'clubs' icon."
+   }
+  },
+  "white_spades": {
+   "codepoint": 9828,
+   "description": {
+    "en-US": "The white 'spades' icon."
+   }
+  },
+  "black_heart": {
+   "codepoint": 9829,
+   "description": {
+    "en-US": "A black heart."
+   }
+  },
+  "white_clubs": {
+   "codepoint": 9831,
+   "description": {
+    "en-US": "The white 'clubs' icon."
+   }
+  },
+  "java": {
+   "codepoint": 9832,
+   "description": {
+    "en-US": "The java icon."
+   }
+  },
+  "quarter_note": {
+   "codepoint": 9833,
+   "description": {
+    "en-US": "A quarter music note."
+   }
+  },
+  "eighth_note": {
+   "codepoint": 9834,
+   "description": {
+    "en-US": "An eighth music note."
+   }
+  },
+  "sixteenth_double_note": {
+   "codepoint": 9836,
+   "description": {
+    "en-US": "Two sixteenth music notes."
+   }
+  },
+  "flat_note": {
+   "codepoint": 9837,
+   "description": {
+    "en-US": "A flat music note."
+   }
+  },
+  "fullwidth_space": {
+   "codepoint": 12288,
+   "description": {
+    "en-US": "A fullwidth space."
+   }
+  },
+  "industrial_symbol": {
+   "codepoint": 12292,
+   "description": {
+    "en-US": "The Japanese industrial standard symbol."
+   }
+  },
+  "postal_face": {
+   "codepoint": 12320,
+   "description": {
+    "en-US": "The postal mark face."
+   }
+  },
+  "box_with_x": {
+   "codepoint": 12351,
+   "description": {
+    "en-US": "A box containing an X."
+   }
+  }
+ }
+}

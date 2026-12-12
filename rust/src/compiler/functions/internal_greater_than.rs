@@ -1,0 +1,35 @@
+/*
+ * This file is part of OverPy (https://github.com/Zezombye/overpy).
+ * Copyright (c) 2019 Zezombye.
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, version 3.
+ *
+ * This program is distributed in the hope that it will be useful, but
+ * WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
+ * General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ */
+
+//! Port of src/compiler/functions/__greaterThan__.ts.
+
+use crate::prelude::*;
+use crate::utils::ast::are_asts_always_equal;
+
+pub fn internal_greater_than(content: &Ast, compiler: &OverPyCompiler) -> OpyResult<Ast> {
+    if compiler.enable_optimization.get() {
+        //If both arguments are numbers, return their comparison.
+        if content.arg(0).is("__number__") && content.arg(1).is("__number__") {
+            return Ok(compiler.get_ast_for_bool(content.arg(0).arg(0).num_value() > content.arg(1).arg(0).num_value()));
+        }
+        //A > A -> false
+        if are_asts_always_equal(&content.arg(0), &content.arg(1)) {
+            return Ok(compiler.get_ast_for_false());
+        }
+    }
+    Ok(content.clone())
+}

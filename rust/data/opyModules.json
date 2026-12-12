@@ -1,0 +1,90 @@
+{
+ "opyModules": {
+  "random": {
+   "randint": {
+    "description": {
+     "en-US": "A random integer between the specified min and max, inclusive."
+    },
+    "args": [
+     {
+      "name": "MIN",
+      "description": {
+       "en-US": "The smallest integer allowed. If a real number is provided to this input, it is rounded to the nearest integer."
+      },
+      "type": "int",
+      "canReplace0ByFalse": true,
+      "canReplace1ByTrue": true
+     },
+     {
+      "name": "MAX",
+      "description": {
+       "en-US": "The largest integer allowed. If a real number is provided to this input, it is rounded to the nearest integer."
+      },
+      "type": "int",
+      "canReplace0ByFalse": true,
+      "canReplace1ByTrue": true
+     }
+    ],
+    "return": "int"
+   },
+   "uniform": {
+    "description": {
+     "en-US": "A random real number between the specified min and max."
+    },
+    "args": [
+     {
+      "name": "MIN",
+      "description": {
+       "en-US": "The smallest real number allowed."
+      },
+      "type": "float"
+     },
+     {
+      "name": "MAX",
+      "description": {
+       "en-US": "The largest real number allowed."
+      },
+      "type": "float"
+     }
+    ],
+    "return": "float"
+   },
+   "choice": {
+    "description": {
+     "en-US": "A random value from the specified array."
+    },
+    "args": [
+     {
+      "name": "ARRAY",
+      "description": {
+       "en-US": "The array from which to randomly take a value. If a non-array value is provided, the result is simply the provided value."
+      },
+      "type": "Array"
+     }
+    ],
+    "return": [
+     "Object",
+     "Array"
+    ]
+   },
+   "shuffle": {
+    "description": {
+     "en-US": "A copy of the specified array with the values in a random order."
+    },
+    "args": [
+     {
+      "name": "ARRAY",
+      "description": {
+       "en-US": "The array whose copy will be randomized."
+      },
+      "type": "Array"
+     }
+    ],
+    "return": "Array"
+   },
+   "description": {
+    "en-US": "The `random` module."
+   }
+  }
+ }
+}

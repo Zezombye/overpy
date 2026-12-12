@@ -23,7 +23,6 @@ import { astParsingFunctions } from "../../utils/ast";
 import { getBestSpaces, getSpaceCoins } from "./createCasedProgressBarIwt";
 
 astParsingFunctions.spacesForLength = function (content, compiler) {
-    console.log(content);
     if (content.args[0].name !== "__number__") {
         compiler.error("Length must be a literal number", content.args[0].fileStack);
     }

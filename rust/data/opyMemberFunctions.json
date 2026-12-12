@@ -1,0 +1,28 @@
+{
+ "opyMemberFuncs": {
+  "x": {
+   "description": {
+    "en-US": "The x component of the specified vector, usually representing a leftward amount."
+   },
+   "args": null,
+   "class": "Vector",
+   "return": "float"
+  },
+  "y": {
+   "description": {
+    "en-US": "The y component of the specified vector, usually representing an upward amount."
+   },
+   "args": null,
+   "class": "Vector",
+   "return": "float"
+  },
+  "z": {
+   "description": {
+    "en-US": "The z component of the specified vector, usually representing a forward amount."
+   },
+   "args": null,
+   "class": "Vector",
+   "return": "float"
+  }
+ }
+}

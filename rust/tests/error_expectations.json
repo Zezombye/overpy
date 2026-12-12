@@ -1,0 +1,146 @@
+[
+    {
+        "name": "unknown function",
+        "error": "Unknown function 'foo'\n    | line 2, col 9, at test.opy"
+    },
+    {
+        "name": "undeclared variable",
+        "error": "Unknown function name 'myVar'\n    | line 2, col 5, at test.opy"
+    },
+    {
+        "name": "wrong argument count",
+        "error": "Function 'wait' takes 2 arguments, received 4\n    | line 2, col 5, at test.opy"
+    },
+    {
+        "name": "duplicate event annotation",
+        "error": "Rule event was already declared\n    | line 3, col 5, at test.opy"
+    },
+    {
+        "name": "unclosed bracket",
+        "error": "Found end of file, but a bracket isn't closed\n    | line 2, col 9, at test.opy"
+    },
+    {
+        "name": "unterminated string",
+        "error": "String isn't terminated (found end of file while searching for end of string)\n    | line 2, col 9, at test.opy"
+    },
+    {
+        "name": "invalid variable index",
+        "error": "Invalid index '200' for global variable 'x', must be from 0 to 127\n    | line 1, col 1, at test.opy"
+    },
+    {
+        "name": "macro argument count",
+        "error": "Macro 'foo' takes 1 arguments, received 2\n    | line 4, col 9, at test.opy"
+    },
+    {
+        "name": "duplicate enum member",
+        "error": "Duplicate enum member 'E.X''\n    | line 3, col 9, at test.opy"
+    },
+    {
+        "name": "unknown map",
+        "error": "Unknown map 'notAMap'\n    | line 1, col 54, at test.opy"
+    },
+    {
+        "name": "settings without gamemode",
+        "error": "Custom game settings must specify a gamemode\n    | line 1, col 32, at test.opy"
+    },
+    {
+        "name": "missing include",
+        "error": "ENOENT: no such file or directory, lstat '<root>/doesNotExist.opy'"
+    },
+    {
+        "name": "incomplete condition",
+        "error": "Content is empty (missing operand or argument?)\n    | line 2, col 16, at test.opy"
+    },
+    {
+        "name": "event player in global rule",
+        "error": "Cannot use 'eventPlayer' with rule event 'global'\n    | line 2, col 5, at test.opy"
+    },
+    {
+        "name": "goto unknown label",
+        "ok": ""
+    },
+    {
+        "name": "unclosed index",
+        "error": "Found end of file, but a bracket isn't closed\n    | line 2, col 10, at test.opy"
+    },
+    {
+        "name": "event on subroutine",
+        "error": "Cannot declare event for a subroutine\n    | line 1, col 1, at test.opy"
+    },
+    {
+        "name": "unknown hero",
+        "ok": "variables {\n    global:\n        0: A\n}\n\nrule (\"a\") {\n    event {\n        Ongoing - Global;\n    }\n    actions {\n        Set Global Variable(A, Hero(not a hero));\n    }\n}\n\n"
+    },
+    {
+        "name": "trailing operator",
+        "error": "Content is empty (missing operand or argument?)\n    | line 2, col 9, at test.opy"
+    },
+    {
+        "name": "annotation outside rule",
+        "error": "Unexpected function '@Name' outside a rule\n    | line 1, col 7, at test.opy"
+    },
+    {
+        "name": "translation language combination",
+        "error": "Cannot use language combination zh, es_mx and es_es at the same time\n    | at <internal>"
+    },
+    {
+        "name": "randint argument count",
+        "error": "Function 'random.randint' takes 2 arguments, received 1\n    | line 2, col 9, at test.opy"
+    },
+    {
+        "name": "range argument count",
+        "error": "Function 'range' takes 1 to 3 arguments, received 4\n    | line 2, col 14, at test.opy"
+    },
+    {
+        "name": "format argument count",
+        "error": "Too few arguments in .format() function: expected 2, got 1\n    | line 2, col 11, at test.opy"
+    },
+    {
+        "name": "duplicate rule annotation name",
+        "error": "Rule name was already declared\n    | line 2, col 11, at test.opy"
+    },
+    {
+        "name": "unknown annotation",
+        "error": "Unknown annotation '@Foo'\n    | line 2, col 5, at test.opy"
+    },
+    {
+        "name": "annotation not at start",
+        "error": "Annotations must be at the beginning of the rule\n    | line 3, col 5, at test.opy"
+    },
+    {
+        "name": "string literal expected",
+        "ok": "variables {\n    global:\n        0: A\n}\n\nrule (\"a\") {\n    event {\n        Ongoing - Global;\n    }\n    actions {\n        Set Global Variable(A, 1);\n        Small Message(All Players(All Teams), Global.A);\n    }\n}\n\n"
+    },
+    {
+        "name": "enum literal expected",
+        "error": "Expected type 'HudPosition' for the 5th argument of function 'hudText', but got global variable 'A' of type 'Value'\n    | line 2, col 47, at test.opy"
+    },
+    {
+        "name": "dark color warning still compiles",
+        "ok": "rule (\"a\") {\n    event {\n        Ongoing - Global;\n    }\n    actions {\n        Create HUD Text(All Players(All Teams), Custom String(\"a\"), Null, Null, Left, 0, Color(Red), Color(White), Color(White), Visible To and String, Default Visibility);\n    }\n}\n\n"
+    },
+    {
+        "name": "subroutine calls itself unknown",
+        "error": "Unknown function 'notASub'\n    | line 2, col 5, at test.opy"
+    },
+    {
+        "name": "undeclared subroutine call",
+        "error": "Expected subroutine name as first argument\n    | line 2, col 5, at test.opy"
+    },
+    {
+        "name": "decompile unknown action",
+        "error": "No match found for keyword 'foobarbaz'"
+    },
+    {
+        "name": "decompile unclosed comment",
+        "error": "Unclosed multiline comment '/* comment\nrule(\"a\")...'"
+    },
+    {
+        "name": "decompile unknown event",
+        "error": "No match found for keyword 'notanevent'"
+    },
+    {
+        "name": "decompile unknown variable",
+        "error": "Unknown variable 'myVar'"
+    }
+]

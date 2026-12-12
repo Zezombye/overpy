@@ -1,0 +1,24 @@
+[package]
+name = "overpy"
+version = "9.7.21"
+edition = "2021"
+description = "High-level language for the Overwatch Workshop, with decompilation and compilation (Rust port of the TypeScript compiler)."
+license = "GPL-3.0-only"
+repository = "https://github.com/Zezombye/overpy"
+
+[lib]
+name = "overpy"
+path = "src/lib.rs"
+
+[[bin]]
+name = "overpy"
+path = "src/main.rs"
+
+# No dependencies on purpose: JSON parsing, regexes and PO files are implemented in-crate.
+[dependencies]
+
+
+[profile.release]
+# Whole-program optimization: lets rustc inline across modules (measurably faster compiles of OverPy code).
+lto = "fat"
+codegen-units = 1

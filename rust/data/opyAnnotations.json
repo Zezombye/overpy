@@ -1,0 +1,197 @@
+{
+ "opyAnnotations": {
+  "@Name": {
+   "description": {
+    "en-US": "For subroutines, specifies the name of the rule."
+   },
+   "args": [
+    {
+     "name": "name",
+     "description": {
+      "en-US": "A string literal containing the name of the rule."
+     }
+    }
+   ]
+  },
+  "@Event": {
+   "description": {
+    "en-US": "Defines the event type for the current rule. If omitted, default to `global`. Not applicable for subroutines."
+   },
+   "args": [
+    {
+     "name": "type",
+     "description": {
+      "en-US": "The type of the event."
+     },
+     "values": [
+      "global",
+      "eachPlayer",
+      "playerDealtDamage",
+      "playerDealtFinalBlow",
+      "playerDealtHealing",
+      "playerDealtKnockback",
+      "playerDied",
+      "playerEarnedElimination",
+      "playerJoined",
+      "playerLeft",
+      "playerReceivedHealing",
+      "playerReceivedKnockback",
+      "playerTookDamage",
+      "__subroutine__"
+     ]
+    }
+   ]
+  },
+  "@Team": {
+   "description": {
+    "en-US": "Defines which team the current rule applies for. If omitted, defaults to `all`. Not applicable for subroutines."
+   },
+   "args": [
+    {
+     "name": "team",
+     "description": {
+      "en-US": "The team of the event."
+     },
+     "values": [
+      "1",
+      "2",
+      "all"
+     ]
+    }
+   ]
+  },
+  "@Slot": {
+   "description": {
+    "en-US": "Defines which slot the current rule applies for. If omitted, defaults to all slots. Cannot be used with `@Hero`. Not applicable for subroutines."
+   },
+   "args": [
+    {
+     "name": "slot",
+     "description": {
+      "en-US": "The slot of the event."
+     },
+     "values": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11"
+     ]
+    }
+   ]
+  },
+  "@Hero": {
+   "description": {
+    "en-US": "Defines which hero the current rule applies for. If omitted, defaults to all heroes. Cannot be used with `@Slot`. Not applicable for subroutines."
+   },
+   "args": [
+    {
+     "name": "hero",
+     "description": {
+      "en-US": "The hero of the event."
+     },
+     "values": [
+      "ana",
+      "anran",
+      "ashe",
+      "baptiste",
+      "bastion",
+      "brigitte",
+      "cassidy",
+      "dmon",
+      "doomfist",
+      "domina",
+      "dva",
+      "echo",
+      "emre",
+      "freja",
+      "genji",
+      "illari",
+      "wreckingBall",
+      "hanzo",
+      "jetpackCat",
+      "junkerQueen",
+      "junkrat",
+      "kiriko",
+      "lucio",
+      "mauga",
+      "mei",
+      "mercy",
+      "mizuki",
+      "moira",
+      "orisa",
+      "pharah",
+      "reaper",
+      "reinhardt",
+      "roadhog",
+      "shion",
+      "sierra",
+      "sigma",
+      "sojourn",
+      "soldier",
+      "sombra",
+      "symmetra",
+      "torbjorn",
+      "tracer",
+      "widowmaker",
+      "winston",
+      "zarya",
+      "zenyatta",
+      "ramattra",
+      "lifeweaver",
+      "venture",
+      "juno",
+      "hazard",
+      "wuyang",
+      "vendetta",
+      "doctrine"
+     ]
+    }
+   ]
+  },
+  "@Condition": {
+   "description": {
+    "en-US": "Specifies a condition that must be fulfilled for the rule to be run. Not applicable for subroutines."
+   },
+   "args": [
+    {
+     "name": "condition",
+     "description": {
+      "en-US": "The condition that must be fulfilled."
+     }
+    }
+   ]
+  },
+  "@SuppressWarnings": {
+   "description": {
+    "en-US": "Suppresses the specified warnings within the rule. Warnings must be separated by spaces."
+   },
+   "args": []
+  },
+  "@Disabled": {
+   "description": {
+    "en-US": "Generates the rule as disabled."
+   },
+   "args": []
+  },
+  "@Delimiter": {
+   "description": {
+    "en-US": "Specifies that the rule is a delimiter for use in the workshop UI. As such, it will not be optimized out."
+   },
+   "args": []
+  },
+  "@NewPage": {
+   "description": {
+    "en-US": "Forces the rule to be on a new page. Pages are maximum 100 rules; note that each rule costs 1 element. You can specify a string argument that will be displayed on each of the filler rules."
+   },
+   "args": []
+  }
+ }
+}

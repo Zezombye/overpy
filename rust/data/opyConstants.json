@@ -1,0 +1,941 @@
+{
+ "opyConstants": {
+  "Vector": {
+   "UP": {
+    "description": {
+     "en-US": "Shorthand for the directional vector(0, 1, 0), which points upward."
+    },
+    "args": null,
+    "isConstant": true,
+    "return": {
+     "Direction": [
+      "unsigned int",
+      "unsigned int",
+      "unsigned int"
+     ]
+    }
+   },
+   "DOWN": {
+    "description": {
+     "en-US": "Shorthand for the directional vector(0, -1, 0), which points downward."
+    },
+    "args": null,
+    "return": {
+     "Direction": [
+      "unsigned int",
+      "signed int",
+      "unsigned int"
+     ]
+    }
+   },
+   "LEFT": {
+    "description": {
+     "en-US": "Shorthand for the directional vector(1, 0, 0), which points to the left."
+    },
+    "args": null,
+    "isConstant": true,
+    "return": {
+     "Direction": [
+      "unsigned int",
+      "unsigned int",
+      "unsigned int"
+     ]
+    }
+   },
+   "RIGHT": {
+    "description": {
+     "en-US": "Shorthand for the directional vector(-1, 0, 0), which points to the right."
+    },
+    "args": null,
+    "isConstant": true,
+    "return": {
+     "Direction": [
+      "signed int",
+      "unsigned int",
+      "unsigned int"
+     ]
+    }
+   },
+   "FORWARD": {
+    "description": {
+     "en-US": "Shorthand for the directional vector(0, 0, 1), which points forward."
+    },
+    "args": null,
+    "isConstant": true,
+    "return": {
+     "Direction": [
+      "unsigned int",
+      "unsigned int",
+      "unsigned int"
+     ]
+    }
+   },
+   "BACKWARD": {
+    "description": {
+     "en-US": "Shorthand for the directional vector(0, 0, -1), which points backward."
+    },
+    "args": null,
+    "return": {
+     "Direction": [
+      "unsigned int",
+      "unsigned int",
+      "signed int"
+     ]
+    }
+   },
+   "description": {
+    "en-US": "The `Vector` enum."
+   }
+  },
+  "Math": {
+   "PI": {
+    "description": {
+     "en-US": "The number pi = 3.14159265359."
+    },
+    "args": null,
+    "isConstant": true,
+    "return": "unsigned float"
+   },
+   "E": {
+    "description": {
+     "en-US": "The number e = 2.71828182846."
+    },
+    "args": null,
+    "isConstant": true,
+    "return": "unsigned float"
+   },
+   "FUCKTON_OF_SPACES": {
+    "description": {
+     "en-US": "170 Em Spaces (U+2003). Add this to the end of a HUD text to ensure it will always be left-aligned."
+    },
+    "args": null,
+    "isConstant": true,
+    "return": "string"
+   },
+   "FUCKTON_OF_NEWLINES": {
+    "description": {
+     "en-US": "125 newlines ought to be enough for anybody"
+    },
+    "args": null,
+    "isConstant": true,
+    "return": "string"
+   },
+   "LOTS_OF_SPACES": {
+    "description": {
+     "en-US": "170 Em Spaces (U+2003). Add this to the end of a HUD text to ensure it will always be left-aligned."
+    },
+    "args": null,
+    "isConstant": true,
+    "return": "string"
+   },
+   "INFINITY": {
+    "description": {
+     "en-US": "The number infinity = 9999999999999999999.\n\n**Warning**: Currently, the workshop clamps this value to 10 million, but you can have up to 100 million by using operations (addition/multiplication). Multiply infinity by itself to have true infinity."
+    },
+    "args": null,
+    "isConstant": true,
+    "return": "unsigned int"
+   },
+   "EPSILON": {
+    "description": {
+     "en-US": "The smallest number greater than 0 which still isn't considered equal to 0 when compared = 0.0000001192093.\n\nThanks LazyLion for finding this value."
+    },
+    "args": null,
+    "isConstant": true,
+    "return": "unsigned float"
+   },
+   "SPHERE_HORIZONTAL_RADIUS_MULT": {
+    "description": {
+     "en-US": "The visual horizontal radius of a sphere = 0.984724 of the radius."
+    },
+    "args": null,
+    "isConstant": true,
+    "return": "unsigned float"
+   },
+   "SPHERE_VERTICAL_RADIUS_MULT": {
+    "description": {
+     "en-US": "The visual vertical radius of a sphere = 0.998959 of the radius."
+    },
+    "args": null,
+    "isConstant": true,
+    "return": "unsigned float"
+   },
+   "INNER_RING_RADIUS_MULT": {
+    "description": {
+     "en-US": "The visual inner radius of a ring or light shaft = 0.9415 of the radius."
+    },
+    "args": null,
+    "isConstant": true,
+    "return": "unsigned float"
+   },
+   "OUTER_RING_RADIUS_MULT": {
+    "description": {
+     "en-US": "The visual outer radius of a ring or light shaft = 0.94965 of the radius."
+    },
+    "args": null,
+    "isConstant": true,
+    "return": "unsigned float"
+   },
+   "RING_EXPLOSION_RADIUS_MULT": {
+    "description": {
+     "en-US": "The visual radius of a ring explosion = 0.48 of the radius (approximately)."
+    },
+    "args": null,
+    "isConstant": true,
+    "return": "unsigned float"
+   },
+   "description": {
+    "en-US": "The `Math` enum."
+   }
+  },
+  "Texture": {
+   "description": {
+    "en-US": "Custom textures. See #!setupTx and https://workshop.codes/wiki/articles/tx-reference-sheet for more information."
+   },
+   "GROUP_UP": {
+    "description": {
+     "en-US": "<txc000000000039da>"
+    },
+    "args": null,
+    "isConstant": true,
+    "return": "string"
+   },
+   "ULTIMATE": {
+    "description": {
+     "en-US": "<txc000000000039db>"
+    },
+    "args": null,
+    "isConstant": true,
+    "return": "string"
+   },
+   "NEED_HEALING": {
+    "description": {
+     "en-US": "<txc000000000039dd>"
+    },
+    "args": null,
+    "isConstant": true,
+    "return": "string"
+   },
+   "ATTACKING": {
+    "description": {
+     "en-US": "<txc000000000039d7>"
+    },
+    "args": null,
+    "isConstant": true,
+    "return": "string"
+   },
+   "EMOTE": {
+    "description": {
+     "en-US": "<txc00000000005a0a>"
+    },
+    "args": null,
+    "isConstant": true,
+    "return": "string"
+   },
+   "HELLO": {
+    "description": {
+     "en-US": "<txc00000000005a0b>"
+    },
+    "args": null,
+    "isConstant": true,
+    "return": "string"
+   },
+   "NEED_HELP": {
+    "description": {
+     "en-US": "<txc00000000005a0c>"
+    },
+    "args": null,
+    "isConstant": true,
+    "return": "string"
+   },
+   "THANKS": {
+    "description": {
+     "en-US": "<txc00000000005a0d>"
+    },
+    "args": null,
+    "isConstant": true,
+    "return": "string"
+   },
+   "DEFENDING": {
+    "description": {
+     "en-US": "<txc0000000002a9ec>"
+    },
+    "args": null,
+    "isConstant": true,
+    "return": "string"
+   },
+   "FALL_BACK": {
+    "description": {
+     "en-US": "<txc0000000002a9ef>"
+    },
+    "args": null,
+    "isConstant": true,
+    "return": "string"
+   },
+   "GO": {
+    "description": {
+     "en-US": "<txc0000000002a9f1>"
+    },
+    "args": null,
+    "isConstant": true,
+    "return": "string"
+   },
+   "GOING_IN": {
+    "description": {
+     "en-US": "<txc0000000002a9f2>"
+    },
+    "args": null,
+    "isConstant": true,
+    "return": "string"
+   },
+   "INCOMING": {
+    "description": {
+     "en-US": "<txc0000000002a9f5>"
+    },
+    "args": null,
+    "isConstant": true,
+    "return": "string"
+   },
+   "NO": {
+    "description": {
+     "en-US": "<txc0000000002a9f9>"
+    },
+    "args": null,
+    "isConstant": true,
+    "return": "string"
+   },
+   "ON_MY_WAY": {
+    "description": {
+     "en-US": "<txc0000000002a9fa>"
+    },
+    "args": null,
+    "isConstant": true,
+    "return": "string"
+   },
+   "PRESS_THE_ATTACK": {
+    "description": {
+     "en-US": "<txc0000000002a9fb>"
+    },
+    "args": null,
+    "isConstant": true,
+    "return": "string"
+   },
+   "PUSH_FORWARD": {
+    "description": {
+     "en-US": "<txc0000000002a9fc>"
+    },
+    "args": null,
+    "isConstant": true,
+    "return": "string"
+   },
+   "SORRY": {
+    "description": {
+     "en-US": "<txc0000000002a9fe>"
+    },
+    "args": null,
+    "isConstant": true,
+    "return": "string"
+   },
+   "WITH_YOU": {
+    "description": {
+     "en-US": "<txc0000000002aa00>"
+    },
+    "args": null,
+    "isConstant": true,
+    "return": "string"
+   },
+   "MERCY_ANGELIC_DESCENT": {
+    "description": {
+     "en-US": "<txc000000000012f6>"
+    },
+    "args": null,
+    "isConstant": true,
+    "return": "string"
+   },
+   "BRIGITTE_SHIELD_BASH": {
+    "description": {
+     "en-US": "<txc00000000003339>"
+    },
+    "args": null,
+    "isConstant": true,
+    "return": "string"
+   },
+   "LUCIO_HEALING_CROSSFADE": {
+    "description": {
+     "en-US": "<txc00000000003c5d>"
+    },
+    "args": null,
+    "isConstant": true,
+    "return": "string"
+   },
+   "REAPER_PASSIVE": {
+    "description": {
+     "en-US": "<txc00000000003fcf>"
+    },
+    "args": null,
+    "isConstant": true,
+    "return": "string"
+   },
+   "TORBJORN_SCRAP_COLLECTOR": {
+    "description": {
+     "en-US": "<txc00000000003fd0>"
+    },
+    "args": null,
+    "isConstant": true,
+    "return": "string"
+   },
+   "JUNKRAT_PASSIVE": {
+    "description": {
+     "en-US": "<txc00000000004e54>"
+    },
+    "args": null,
+    "isConstant": true,
+    "return": "string"
+   },
+   "DVA_LIGHT_GUN": {
+    "description": {
+     "en-US": "<txc00000000004ea9>"
+    },
+    "args": null,
+    "isConstant": true,
+    "return": "string"
+   },
+   "DVA_ALTERNATE_ULT": {
+    "description": {
+     "en-US": "<txc00000000004eab>"
+    },
+    "args": null,
+    "isConstant": true,
+    "return": "string"
+   },
+   "DVA_PASSIVE": {
+    "description": {
+     "en-US": "<txc00000000005405>"
+    },
+    "args": null,
+    "isConstant": true,
+    "return": "string"
+   },
+   "SOMBRA_STEALTH": {
+    "description": {
+     "en-US": "<txc0000000000a6b6>"
+    },
+    "args": null,
+    "isConstant": true,
+    "return": "string"
+   },
+   "SOMBRA_PASSIVE": {
+    "description": {
+     "en-US": "<txc0000000000afbf>"
+    },
+    "args": null,
+    "isConstant": true,
+    "return": "string"
+   },
+   "DOOMFIST_PASSIVE": {
+    "description": {
+     "en-US": "<txc0000000000f4c2>"
+    },
+    "args": null,
+    "isConstant": true,
+    "return": "string"
+   },
+   "BRIGITTE_PASSIVE": {
+    "description": {
+     "en-US": "<txc000000000144a8>"
+    },
+    "args": null,
+    "isConstant": true,
+    "return": "string"
+   },
+   "HANZO_LUNGE": {
+    "description": {
+     "en-US": "<txc00000000014f0c>"
+    },
+    "args": null,
+    "isConstant": true,
+    "return": "string"
+   },
+   "JUNKER_QUEEN_PASSIVE": {
+    "description": {
+     "en-US": "<txc0000000002be58>"
+    },
+    "args": null,
+    "isConstant": true,
+    "return": "string"
+   },
+   "HALLOWEEN_TERROR": {
+    "description": {
+     "en-US": "<txc0000000000abab>"
+    },
+    "args": null,
+    "isConstant": true,
+    "return": "string"
+   },
+   "BLIZZARD_SPECIAL": {
+    "description": {
+     "en-US": "<txc0000000000abac>"
+    },
+    "args": null,
+    "isConstant": true,
+    "return": "string"
+   },
+   "SUMMER_GAMES": {
+    "description": {
+     "en-US": "<txc0000000000abad>"
+    },
+    "args": null,
+    "isConstant": true,
+    "return": "string"
+   },
+   "OVERWATCH_LEAGUE_TOKENS": {
+    "description": {
+     "en-US": "<txc00000000013dcc>"
+    },
+    "args": null,
+    "isConstant": true,
+    "return": "string"
+   },
+   "PINK_MERCY_HEART": {
+    "description": {
+     "en-US": "<txc00000000017112>"
+    },
+    "args": null,
+    "isConstant": true,
+    "return": "string"
+   },
+   "LOCK": {
+    "description": {
+     "en-US": "<txc000000000012f3>"
+    },
+    "args": null,
+    "isConstant": true,
+    "return": "string"
+   },
+   "OVERWATCH_COINS": {
+    "description": {
+     "en-US": "<txc00000000008e02>"
+    },
+    "args": null,
+    "isConstant": true,
+    "return": "string"
+   },
+   "COMPETITIVE_POINTS": {
+    "description": {
+     "en-US": "<txc0000000000906e>"
+    },
+    "args": null,
+    "isConstant": true,
+    "return": "string"
+   },
+   "ESCORT": {
+    "description": {
+     "en-US": "<txc00000000020af3>"
+    },
+    "args": null,
+    "isConstant": true,
+    "return": "string"
+   },
+   "ELIMINATION": {
+    "description": {
+     "en-US": "<txc00000000020af4>"
+    },
+    "args": null,
+    "isConstant": true,
+    "return": "string"
+   },
+   "DEATHMATCH": {
+    "description": {
+     "en-US": "<txc00000000020af5>"
+    },
+    "args": null,
+    "isConstant": true,
+    "return": "string"
+   },
+   "CAPTURE_THE_FLAG": {
+    "description": {
+     "en-US": "<txc00000000020af6>"
+    },
+    "args": null,
+    "isConstant": true,
+    "return": "string"
+   },
+   "CONTROL": {
+    "description": {
+     "en-US": "<txc00000000020af7>"
+    },
+    "args": null,
+    "isConstant": true,
+    "return": "string"
+   },
+   "ASSAULT": {
+    "description": {
+     "en-US": "<txc00000000020af8>"
+    },
+    "args": null,
+    "isConstant": true,
+    "return": "string"
+   },
+   "FLASHPOINT": {
+    "description": {
+     "en-US": "<txc000000000320d2>"
+    },
+    "args": null,
+    "isConstant": true,
+    "return": "string"
+   },
+   "TEAM_DEATHMATCH": {
+    "description": {
+     "en-US": "<txc00000000020af9>"
+    },
+    "args": null,
+    "isConstant": true,
+    "return": "string"
+   },
+   "SKIRMISH": {
+    "description": {
+     "en-US": "<txc00000000020afa>"
+    },
+    "args": null,
+    "isConstant": true,
+    "return": "string"
+   },
+   "HYBRID": {
+    "description": {
+     "en-US": "<txc00000000020afb>"
+    },
+    "args": null,
+    "isConstant": true,
+    "return": "string"
+   },
+   "PUSH": {
+    "description": {
+     "en-US": "<txc000000000215b4>"
+    },
+    "args": null,
+    "isConstant": true,
+    "return": "string"
+   },
+   "PRACTICE_RANGE": {
+    "description": {
+     "en-US": "<txc000000000280c0>"
+    },
+    "args": null,
+    "isConstant": true,
+    "return": "string"
+   },
+   "EXPERIMENTAL_MODE_DARK": {
+    "description": {
+     "en-US": "<txc0000000002a057>"
+    },
+    "args": null,
+    "isConstant": true,
+    "return": "string"
+   },
+   "FLAG_IRELAND": {
+    "description": {
+     "en-US": "<txc0000000002201a>"
+    },
+    "args": null,
+    "isConstant": true,
+    "return": "string"
+   },
+   "FLAG_ARGENTINA": {
+    "description": {
+     "en-US": "<txc0000000002205f>"
+    },
+    "args": null,
+    "isConstant": true,
+    "return": "string"
+   },
+   "FLAG_BELGIUM": {
+    "description": {
+     "en-US": "<txc00000000022061>"
+    },
+    "args": null,
+    "isConstant": true,
+    "return": "string"
+   },
+   "FLAG_BULGARIA": {
+    "description": {
+     "en-US": "<txc00000000022062>"
+    },
+    "args": null,
+    "isConstant": true,
+    "return": "string"
+   },
+   "FLAG_CHILE": {
+    "description": {
+     "en-US": "<txc00000000022063>"
+    },
+    "args": null,
+    "isConstant": true,
+    "return": "string"
+   },
+   "FLAG_COLOMBIA": {
+    "description": {
+     "en-US": "<txc00000000022064>"
+    },
+    "args": null,
+    "isConstant": true,
+    "return": "string"
+   },
+   "FLAG_GREECE": {
+    "description": {
+     "en-US": "<txc00000000022065>"
+    },
+    "args": null,
+    "isConstant": true,
+    "return": "string"
+   },
+   "FLAG_ICELAND": {
+    "description": {
+     "en-US": "<txc00000000022066>"
+    },
+    "args": null,
+    "isConstant": true,
+    "return": "string"
+   },
+   "FLAG_INDIA": {
+    "description": {
+     "en-US": "<txc00000000022067>"
+    },
+    "args": null,
+    "isConstant": true,
+    "return": "string"
+   },
+   "RIGHT_CLICK": {
+    "description": {
+     "en-US": "<txc00000000004080>"
+    },
+    "args": null,
+    "isConstant": true,
+    "return": "string"
+   },
+   "SCROLL_UP": {
+    "description": {
+     "en-US": "<txc00000000005da0>"
+    },
+    "args": null,
+    "isConstant": true,
+    "return": "string"
+   },
+   "SCROLL_DOWN": {
+    "description": {
+     "en-US": "<txc00000000005da1>"
+    },
+    "args": null,
+    "isConstant": true,
+    "return": "string"
+   },
+   "SCROLL": {
+    "description": {
+     "en-US": "<txc00000000005dad>"
+    },
+    "args": null,
+    "isConstant": true,
+    "return": "string"
+   },
+   "MOUSE_SIDE_BUTTON": {
+    "description": {
+     "en-US": "<txc00000000005dab>"
+    },
+    "args": null,
+    "isConstant": true,
+    "return": "string"
+   },
+   "DPAD_UP_ARROW": {
+    "description": {
+     "en-US": "<txc000000000044a6>"
+    },
+    "args": null,
+    "isConstant": true,
+    "return": "string"
+   },
+   "DPAD_DOWN_ARROW": {
+    "description": {
+     "en-US": "<txc000000000044b3>"
+    },
+    "args": null,
+    "isConstant": true,
+    "return": "string"
+   },
+   "DPAD_LEFT_ARROW": {
+    "description": {
+     "en-US": "<txc000000000044b2>"
+    },
+    "args": null,
+    "isConstant": true,
+    "return": "string"
+   },
+   "DPAD_RIGHT_ARROW": {
+    "description": {
+     "en-US": "<txc000000000044a5>"
+    },
+    "args": null,
+    "isConstant": true,
+    "return": "string"
+   },
+   "Y_BUTTON": {
+    "description": {
+     "en-US": "<txc000000000044b2>"
+    },
+    "args": null,
+    "isConstant": true,
+    "return": "string"
+   },
+   "B_BUTTON": {
+    "description": {
+     "en-US": "<txc000000000044b1>"
+    },
+    "args": null,
+    "isConstant": true,
+    "return": "string"
+   },
+   "A_BUTTON": {
+    "description": {
+     "en-US": "<txc000000000044af>"
+    },
+    "args": null,
+    "isConstant": true,
+    "return": "string"
+   },
+   "MOUSE_CURSOR": {
+    "description": {
+     "en-US": "<txc0000000002dd21>"
+    },
+    "args": null,
+    "isConstant": true,
+    "return": "string"
+   },
+   "MICROPHONE": {
+    "description": {
+     "en-US": "<txc00000000007114>"
+    },
+    "args": null,
+    "isConstant": true,
+    "return": "string"
+   },
+   "WORKSHOP": {
+    "description": {
+     "en-US": "<txc0000000001f70d>"
+    },
+    "args": null,
+    "isConstant": true,
+    "return": "string"
+   },
+   "HERO_BORDER": {
+    "description": {
+     "en-US": "<txc0000000003ec4b>"
+    },
+    "args": null,
+    "isConstant": true,
+    "return": "string"
+   },
+   "BRONZE_BORDER": {
+    "description": {
+     "en-US": "<txc00000000007ea3>"
+    },
+    "args": null,
+    "isConstant": true,
+    "return": "string"
+   },
+   "PACKET_LOSS": {
+    "description": {
+     "en-US": "<txc0000000000894e>"
+    },
+    "args": null,
+    "isConstant": true,
+    "return": "string"
+   },
+   "CONNECTIVITY_ISSUE": {
+    "description": {
+     "en-US": "<txc0000000000894f>"
+    },
+    "args": null,
+    "isConstant": true,
+    "return": "string"
+   },
+   "EXPLOSION_DARK": {
+    "description": {
+     "en-US": "<txc0000000000a824>"
+    },
+    "args": null,
+    "isConstant": true,
+    "return": "string"
+   },
+   "TARGET_WITH_CHECKMARK_DARK": {
+    "description": {
+     "en-US": "<txc0000000000a825>"
+    },
+    "args": null,
+    "isConstant": true,
+    "return": "string"
+   },
+   "FIRE_DARK": {
+    "description": {
+     "en-US": "<txc0000000000a826>"
+    },
+    "args": null,
+    "isConstant": true,
+    "return": "string"
+   },
+   "HEALING_PLUS_DARK": {
+    "description": {
+     "en-US": "<txc0000000000a827>"
+    },
+    "args": null,
+    "isConstant": true,
+    "return": "string"
+   },
+   "TARGET_WITH_PERSON_DARK": {
+    "description": {
+     "en-US": "<txc0000000000a82a>"
+    },
+    "args": null,
+    "isConstant": true,
+    "return": "string"
+   },
+   "TRACER_ICON_DARK": {
+    "description": {
+     "en-US": "<txc0000000000b273>"
+    },
+    "args": null,
+    "isConstant": true,
+    "return": "string"
+   },
+   "COMPETITIVE_ICON": {
+    "description": {
+     "en-US": "<txc0000000000b274>"
+    },
+    "args": null,
+    "isConstant": true,
+    "return": "string"
+   },
+   "GAME_BROWSER_ICON_DARK": {
+    "description": {
+     "en-US": "<txc0000000000b275>"
+    },
+    "args": null,
+    "isConstant": true,
+    "return": "string"
+   },
+   "UNRANKED_ICON_DARK": {
+    "description": {
+     "en-US": "<txc0000000000b277>"
+    },
+    "args": null,
+    "isConstant": true,
+    "return": "string"
+   },
+   "SQUARE_GRADIENT_TRANSPARENT_BLACK": {
+    "description": {
+     "en-US": "<txc00000000021cc9>"
+    },
+    "args": null,
+    "isConstant": true,
+    "return": "string"
+   }
+  }
+ }
+}
