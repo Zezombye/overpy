@@ -16969,7 +16969,8 @@
                                     "hazard",
                                     "wuyang",
                                     "vendetta",
-                                    "doctrine"
+                                    "doctrine",
+                                    "hudson"
                                 ]
                             }
                         },
@@ -17031,7 +17032,8 @@
                                     "hazard",
                                     "wuyang",
                                     "vendetta",
-                                    "doctrine"
+                                    "doctrine",
+                                    "hudson"
                                 ]
                             }
                         },
@@ -17047,6 +17049,9 @@
                                 },
                                 "ability2FuseTime%": {
                                     "type": "number"
+                                },
+                                "enableAutomaticFire": {
+                                    "type": "boolean"
                                 },
                                 "enableMelee": {
                                     "type": "boolean"
@@ -17132,9 +17137,6 @@
                                 "enableUlt": {
                                     "type": "boolean"
                                 },
-                                "enableAutomaticFire": {
-                                    "type": "boolean"
-                                },
                                 "enableScoping": {
                                     "type": "boolean"
                                 }
@@ -17145,6 +17147,9 @@
                             "additionalProperties": false,
                             "properties": {
                                 "secondaryFireKb%": {
+                                    "type": "number"
+                                },
+                                "secondaryFireCooldown%": {
                                     "type": "number"
                                 },
                                 "enableMelee": {
@@ -17224,9 +17229,6 @@
                                 },
                                 "enableSecondaryFire": {
                                     "type": "boolean"
-                                },
-                                "secondaryFireCooldown%": {
-                                    "type": "number"
                                 }
                             }
                         },
@@ -17241,6 +17243,9 @@
                                     "type": "number"
                                 },
                                 "ability1Kb%": {
+                                    "type": "number"
+                                },
+                                "secondaryFireRechargeRate%": {
                                     "type": "number"
                                 },
                                 "enableMelee": {
@@ -17316,9 +17321,6 @@
                                     "type": "boolean"
                                 },
                                 "secondaryFireCooldown%": {
-                                    "type": "number"
-                                },
-                                "secondaryFireRechargeRate%": {
                                     "type": "number"
                                 }
                             }
@@ -18398,6 +18400,9 @@
                                 "ability1Distance%": {
                                     "type": "number"
                                 },
+                                "enableSecondaryFire": {
+                                    "type": "boolean"
+                                },
                                 "enableMelee": {
                                     "type": "boolean"
                                 },
@@ -18465,9 +18470,6 @@
                                     "type": "number"
                                 },
                                 "enableUlt": {
-                                    "type": "boolean"
-                                },
-                                "enableSecondaryFire": {
                                     "type": "boolean"
                                 }
                             }
@@ -20249,6 +20251,9 @@
                                         "thornVolley"
                                     ]
                                 },
+                                "ability1Cooldown%": {
+                                    "type": "number"
+                                },
                                 "enableMelee": {
                                     "type": "boolean"
                                 },
@@ -20305,9 +20310,6 @@
                                 },
                                 "enableAbility1": {
                                     "type": "boolean"
-                                },
-                                "ability1Cooldown%": {
-                                    "type": "number"
                                 },
                                 "enableAbility2": {
                                     "type": "boolean"
@@ -22106,6 +22108,90 @@
                             }
                         },
                         "doctrine": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "properties": {
+                                "enableMelee": {
+                                    "type": "boolean"
+                                },
+                                "enableSpawningWithUlt": {
+                                    "type": "boolean"
+                                },
+                                "damageDealt%": {
+                                    "type": "number"
+                                },
+                                "damageReceived%": {
+                                    "type": "number"
+                                },
+                                "healingDealt%": {
+                                    "type": "number"
+                                },
+                                "healingReceived%": {
+                                    "type": "number"
+                                },
+                                "health%": {
+                                    "type": "number"
+                                },
+                                "jumpVerticalSpeed%": {
+                                    "type": "number"
+                                },
+                                "movementGravity%": {
+                                    "type": "number"
+                                },
+                                "movementSpeed%": {
+                                    "type": "number"
+                                },
+                                "projectileGravity%": {
+                                    "type": "number"
+                                },
+                                "projectileSpeed%": {
+                                    "type": "number"
+                                },
+                                "enableHeadshotsOnly": {
+                                    "type": "boolean"
+                                },
+                                "enablePrimaryFire": {
+                                    "type": "boolean"
+                                },
+                                "ammoClipSize%": {
+                                    "type": "number"
+                                },
+                                "enableInfiniteAmmo": {
+                                    "type": "boolean"
+                                },
+                                "passiveHealthRegen": {
+                                    "type": "boolean"
+                                },
+                                "enableRolePassive": {
+                                    "type": "boolean"
+                                },
+                                "enableAbility1": {
+                                    "type": "boolean"
+                                },
+                                "ability1Cooldown%": {
+                                    "type": "number"
+                                },
+                                "enableAbility2": {
+                                    "type": "boolean"
+                                },
+                                "ability2Cooldown%": {
+                                    "type": "number"
+                                },
+                                "ultGen%": {
+                                    "type": "number"
+                                },
+                                "combatUltGen%": {
+                                    "type": "number"
+                                },
+                                "passiveUltGen%": {
+                                    "type": "number"
+                                },
+                                "enableUlt": {
+                                    "type": "boolean"
+                                }
+                            }
+                        },
+                        "hudson": {
                             "type": "object",
                             "additionalProperties": false,
                             "properties": {
@@ -22253,7 +22339,8 @@
                                     "hazard",
                                     "wuyang",
                                     "vendetta",
-                                    "doctrine"
+                                    "doctrine",
+                                    "hudson"
                                 ]
                             }
                         },
@@ -22315,7 +22402,8 @@
                                     "hazard",
                                     "wuyang",
                                     "vendetta",
-                                    "doctrine"
+                                    "doctrine",
+                                    "hudson"
                                 ]
                             }
                         },
@@ -22331,6 +22419,9 @@
                                 },
                                 "ability2FuseTime%": {
                                     "type": "number"
+                                },
+                                "enableAutomaticFire": {
+                                    "type": "boolean"
                                 },
                                 "enableMelee": {
                                     "type": "boolean"
@@ -22416,9 +22507,6 @@
                                 "enableUlt": {
                                     "type": "boolean"
                                 },
-                                "enableAutomaticFire": {
-                                    "type": "boolean"
-                                },
                                 "enableScoping": {
                                     "type": "boolean"
                                 }
@@ -22429,6 +22517,9 @@
                             "additionalProperties": false,
                             "properties": {
                                 "secondaryFireKb%": {
+                                    "type": "number"
+                                },
+                                "secondaryFireCooldown%": {
                                     "type": "number"
                                 },
                                 "enableMelee": {
@@ -22508,9 +22599,6 @@
                                 },
                                 "enableSecondaryFire": {
                                     "type": "boolean"
-                                },
-                                "secondaryFireCooldown%": {
-                                    "type": "number"
                                 }
                             }
                         },
@@ -22525,6 +22613,9 @@
                                     "type": "number"
                                 },
                                 "ability1Kb%": {
+                                    "type": "number"
+                                },
+                                "secondaryFireRechargeRate%": {
                                     "type": "number"
                                 },
                                 "enableMelee": {
@@ -22600,9 +22691,6 @@
                                     "type": "boolean"
                                 },
                                 "secondaryFireCooldown%": {
-                                    "type": "number"
-                                },
-                                "secondaryFireRechargeRate%": {
                                     "type": "number"
                                 }
                             }
@@ -23682,6 +23770,9 @@
                                 "ability1Distance%": {
                                     "type": "number"
                                 },
+                                "enableSecondaryFire": {
+                                    "type": "boolean"
+                                },
                                 "enableMelee": {
                                     "type": "boolean"
                                 },
@@ -23749,9 +23840,6 @@
                                     "type": "number"
                                 },
                                 "enableUlt": {
-                                    "type": "boolean"
-                                },
-                                "enableSecondaryFire": {
                                     "type": "boolean"
                                 }
                             }
@@ -25533,6 +25621,9 @@
                                         "thornVolley"
                                     ]
                                 },
+                                "ability1Cooldown%": {
+                                    "type": "number"
+                                },
                                 "enableMelee": {
                                     "type": "boolean"
                                 },
@@ -25589,9 +25680,6 @@
                                 },
                                 "enableAbility1": {
                                     "type": "boolean"
-                                },
-                                "ability1Cooldown%": {
-                                    "type": "number"
                                 },
                                 "enableAbility2": {
                                     "type": "boolean"
@@ -27390,6 +27478,90 @@
                             }
                         },
                         "doctrine": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "properties": {
+                                "enableMelee": {
+                                    "type": "boolean"
+                                },
+                                "enableSpawningWithUlt": {
+                                    "type": "boolean"
+                                },
+                                "damageDealt%": {
+                                    "type": "number"
+                                },
+                                "damageReceived%": {
+                                    "type": "number"
+                                },
+                                "healingDealt%": {
+                                    "type": "number"
+                                },
+                                "healingReceived%": {
+                                    "type": "number"
+                                },
+                                "health%": {
+                                    "type": "number"
+                                },
+                                "jumpVerticalSpeed%": {
+                                    "type": "number"
+                                },
+                                "movementGravity%": {
+                                    "type": "number"
+                                },
+                                "movementSpeed%": {
+                                    "type": "number"
+                                },
+                                "projectileGravity%": {
+                                    "type": "number"
+                                },
+                                "projectileSpeed%": {
+                                    "type": "number"
+                                },
+                                "enableHeadshotsOnly": {
+                                    "type": "boolean"
+                                },
+                                "enablePrimaryFire": {
+                                    "type": "boolean"
+                                },
+                                "ammoClipSize%": {
+                                    "type": "number"
+                                },
+                                "enableInfiniteAmmo": {
+                                    "type": "boolean"
+                                },
+                                "passiveHealthRegen": {
+                                    "type": "boolean"
+                                },
+                                "enableRolePassive": {
+                                    "type": "boolean"
+                                },
+                                "enableAbility1": {
+                                    "type": "boolean"
+                                },
+                                "ability1Cooldown%": {
+                                    "type": "number"
+                                },
+                                "enableAbility2": {
+                                    "type": "boolean"
+                                },
+                                "ability2Cooldown%": {
+                                    "type": "number"
+                                },
+                                "ultGen%": {
+                                    "type": "number"
+                                },
+                                "combatUltGen%": {
+                                    "type": "number"
+                                },
+                                "passiveUltGen%": {
+                                    "type": "number"
+                                },
+                                "enableUlt": {
+                                    "type": "boolean"
+                                }
+                            }
+                        },
+                        "hudson": {
                             "type": "object",
                             "additionalProperties": false,
                             "properties": {
@@ -27537,7 +27709,8 @@
                                     "hazard",
                                     "wuyang",
                                     "vendetta",
-                                    "doctrine"
+                                    "doctrine",
+                                    "hudson"
                                 ]
                             }
                         },
@@ -27599,7 +27772,8 @@
                                     "hazard",
                                     "wuyang",
                                     "vendetta",
-                                    "doctrine"
+                                    "doctrine",
+                                    "hudson"
                                 ]
                             }
                         },
@@ -27615,6 +27789,9 @@
                                 },
                                 "ability2FuseTime%": {
                                     "type": "number"
+                                },
+                                "enableAutomaticFire": {
+                                    "type": "boolean"
                                 },
                                 "enableMelee": {
                                     "type": "boolean"
@@ -27700,9 +27877,6 @@
                                 "enableUlt": {
                                     "type": "boolean"
                                 },
-                                "enableAutomaticFire": {
-                                    "type": "boolean"
-                                },
                                 "enableScoping": {
                                     "type": "boolean"
                                 }
@@ -27713,6 +27887,9 @@
                             "additionalProperties": false,
                             "properties": {
                                 "secondaryFireKb%": {
+                                    "type": "number"
+                                },
+                                "secondaryFireCooldown%": {
                                     "type": "number"
                                 },
                                 "enableMelee": {
@@ -27792,9 +27969,6 @@
                                 },
                                 "enableSecondaryFire": {
                                     "type": "boolean"
-                                },
-                                "secondaryFireCooldown%": {
-                                    "type": "number"
                                 }
                             }
                         },
@@ -27809,6 +27983,9 @@
                                     "type": "number"
                                 },
                                 "ability1Kb%": {
+                                    "type": "number"
+                                },
+                                "secondaryFireRechargeRate%": {
                                     "type": "number"
                                 },
                                 "enableMelee": {
@@ -27884,9 +28061,6 @@
                                     "type": "boolean"
                                 },
                                 "secondaryFireCooldown%": {
-                                    "type": "number"
-                                },
-                                "secondaryFireRechargeRate%": {
                                     "type": "number"
                                 }
                             }
@@ -28966,6 +29140,9 @@
                                 "ability1Distance%": {
                                     "type": "number"
                                 },
+                                "enableSecondaryFire": {
+                                    "type": "boolean"
+                                },
                                 "enableMelee": {
                                     "type": "boolean"
                                 },
@@ -29033,9 +29210,6 @@
                                     "type": "number"
                                 },
                                 "enableUlt": {
-                                    "type": "boolean"
-                                },
-                                "enableSecondaryFire": {
                                     "type": "boolean"
                                 }
                             }
@@ -30817,6 +30991,9 @@
                                         "thornVolley"
                                     ]
                                 },
+                                "ability1Cooldown%": {
+                                    "type": "number"
+                                },
                                 "enableMelee": {
                                     "type": "boolean"
                                 },
@@ -30873,9 +31050,6 @@
                                 },
                                 "enableAbility1": {
                                     "type": "boolean"
-                                },
-                                "ability1Cooldown%": {
-                                    "type": "number"
                                 },
                                 "enableAbility2": {
                                     "type": "boolean"
@@ -32674,6 +32848,90 @@
                             }
                         },
                         "doctrine": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "properties": {
+                                "enableMelee": {
+                                    "type": "boolean"
+                                },
+                                "enableSpawningWithUlt": {
+                                    "type": "boolean"
+                                },
+                                "damageDealt%": {
+                                    "type": "number"
+                                },
+                                "damageReceived%": {
+                                    "type": "number"
+                                },
+                                "healingDealt%": {
+                                    "type": "number"
+                                },
+                                "healingReceived%": {
+                                    "type": "number"
+                                },
+                                "health%": {
+                                    "type": "number"
+                                },
+                                "jumpVerticalSpeed%": {
+                                    "type": "number"
+                                },
+                                "movementGravity%": {
+                                    "type": "number"
+                                },
+                                "movementSpeed%": {
+                                    "type": "number"
+                                },
+                                "projectileGravity%": {
+                                    "type": "number"
+                                },
+                                "projectileSpeed%": {
+                                    "type": "number"
+                                },
+                                "enableHeadshotsOnly": {
+                                    "type": "boolean"
+                                },
+                                "enablePrimaryFire": {
+                                    "type": "boolean"
+                                },
+                                "ammoClipSize%": {
+                                    "type": "number"
+                                },
+                                "enableInfiniteAmmo": {
+                                    "type": "boolean"
+                                },
+                                "passiveHealthRegen": {
+                                    "type": "boolean"
+                                },
+                                "enableRolePassive": {
+                                    "type": "boolean"
+                                },
+                                "enableAbility1": {
+                                    "type": "boolean"
+                                },
+                                "ability1Cooldown%": {
+                                    "type": "number"
+                                },
+                                "enableAbility2": {
+                                    "type": "boolean"
+                                },
+                                "ability2Cooldown%": {
+                                    "type": "number"
+                                },
+                                "ultGen%": {
+                                    "type": "number"
+                                },
+                                "combatUltGen%": {
+                                    "type": "number"
+                                },
+                                "passiveUltGen%": {
+                                    "type": "number"
+                                },
+                                "enableUlt": {
+                                    "type": "boolean"
+                                }
+                            }
+                        },
+                        "hudson": {
                             "type": "object",
                             "additionalProperties": false,
                             "properties": {
@@ -32821,7 +33079,8 @@
                                     "hazard",
                                     "wuyang",
                                     "vendetta",
-                                    "doctrine"
+                                    "doctrine",
+                                    "hudson"
                                 ]
                             }
                         },
@@ -32883,7 +33142,8 @@
                                     "hazard",
                                     "wuyang",
                                     "vendetta",
-                                    "doctrine"
+                                    "doctrine",
+                                    "hudson"
                                 ]
                             }
                         },
@@ -32899,6 +33159,9 @@
                                 },
                                 "ability2FuseTime%": {
                                     "type": "number"
+                                },
+                                "enableAutomaticFire": {
+                                    "type": "boolean"
                                 },
                                 "enableMelee": {
                                     "type": "boolean"
@@ -32984,9 +33247,6 @@
                                 "enableUlt": {
                                     "type": "boolean"
                                 },
-                                "enableAutomaticFire": {
-                                    "type": "boolean"
-                                },
                                 "enableScoping": {
                                     "type": "boolean"
                                 }
@@ -32997,6 +33257,9 @@
                             "additionalProperties": false,
                             "properties": {
                                 "secondaryFireKb%": {
+                                    "type": "number"
+                                },
+                                "secondaryFireCooldown%": {
                                     "type": "number"
                                 },
                                 "enableMelee": {
@@ -33076,9 +33339,6 @@
                                 },
                                 "enableSecondaryFire": {
                                     "type": "boolean"
-                                },
-                                "secondaryFireCooldown%": {
-                                    "type": "number"
                                 }
                             }
                         },
@@ -33093,6 +33353,9 @@
                                     "type": "number"
                                 },
                                 "ability1Kb%": {
+                                    "type": "number"
+                                },
+                                "secondaryFireRechargeRate%": {
                                     "type": "number"
                                 },
                                 "enableMelee": {
@@ -33168,9 +33431,6 @@
                                     "type": "boolean"
                                 },
                                 "secondaryFireCooldown%": {
-                                    "type": "number"
-                                },
-                                "secondaryFireRechargeRate%": {
                                     "type": "number"
                                 }
                             }
@@ -34250,6 +34510,9 @@
                                 "ability1Distance%": {
                                     "type": "number"
                                 },
+                                "enableSecondaryFire": {
+                                    "type": "boolean"
+                                },
                                 "enableMelee": {
                                     "type": "boolean"
                                 },
@@ -34317,9 +34580,6 @@
                                     "type": "number"
                                 },
                                 "enableUlt": {
-                                    "type": "boolean"
-                                },
-                                "enableSecondaryFire": {
                                     "type": "boolean"
                                 }
                             }
@@ -36101,6 +36361,9 @@
                                         "thornVolley"
                                     ]
                                 },
+                                "ability1Cooldown%": {
+                                    "type": "number"
+                                },
                                 "enableMelee": {
                                     "type": "boolean"
                                 },
@@ -36157,9 +36420,6 @@
                                 },
                                 "enableAbility1": {
                                     "type": "boolean"
-                                },
-                                "ability1Cooldown%": {
-                                    "type": "number"
                                 },
                                 "enableAbility2": {
                                     "type": "boolean"
@@ -37958,6 +38218,90 @@
                             }
                         },
                         "doctrine": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "properties": {
+                                "enableMelee": {
+                                    "type": "boolean"
+                                },
+                                "enableSpawningWithUlt": {
+                                    "type": "boolean"
+                                },
+                                "damageDealt%": {
+                                    "type": "number"
+                                },
+                                "damageReceived%": {
+                                    "type": "number"
+                                },
+                                "healingDealt%": {
+                                    "type": "number"
+                                },
+                                "healingReceived%": {
+                                    "type": "number"
+                                },
+                                "health%": {
+                                    "type": "number"
+                                },
+                                "jumpVerticalSpeed%": {
+                                    "type": "number"
+                                },
+                                "movementGravity%": {
+                                    "type": "number"
+                                },
+                                "movementSpeed%": {
+                                    "type": "number"
+                                },
+                                "projectileGravity%": {
+                                    "type": "number"
+                                },
+                                "projectileSpeed%": {
+                                    "type": "number"
+                                },
+                                "enableHeadshotsOnly": {
+                                    "type": "boolean"
+                                },
+                                "enablePrimaryFire": {
+                                    "type": "boolean"
+                                },
+                                "ammoClipSize%": {
+                                    "type": "number"
+                                },
+                                "enableInfiniteAmmo": {
+                                    "type": "boolean"
+                                },
+                                "passiveHealthRegen": {
+                                    "type": "boolean"
+                                },
+                                "enableRolePassive": {
+                                    "type": "boolean"
+                                },
+                                "enableAbility1": {
+                                    "type": "boolean"
+                                },
+                                "ability1Cooldown%": {
+                                    "type": "number"
+                                },
+                                "enableAbility2": {
+                                    "type": "boolean"
+                                },
+                                "ability2Cooldown%": {
+                                    "type": "number"
+                                },
+                                "ultGen%": {
+                                    "type": "number"
+                                },
+                                "combatUltGen%": {
+                                    "type": "number"
+                                },
+                                "passiveUltGen%": {
+                                    "type": "number"
+                                },
+                                "enableUlt": {
+                                    "type": "boolean"
+                                }
+                            }
+                        },
+                        "hudson": {
                             "type": "object",
                             "additionalProperties": false,
                             "properties": {
@@ -38238,7 +38582,8 @@
                             "hazard",
                             "wuyang",
                             "vendetta",
-                            "doctrine"
+                            "doctrine",
+                            "hudson"
                         ]
                     }
                 },
@@ -38300,7 +38645,8 @@
                             "hazard",
                             "wuyang",
                             "vendetta",
-                            "doctrine"
+                            "doctrine",
+                            "hudson"
                         ]
                     }
                 },
@@ -38316,6 +38662,9 @@
                         },
                         "ability2FuseTime%": {
                             "type": "number"
+                        },
+                        "enableAutomaticFire": {
+                            "type": "boolean"
                         },
                         "enableMelee": {
                             "type": "boolean"
@@ -38401,9 +38750,6 @@
                         "enableUlt": {
                             "type": "boolean"
                         },
-                        "enableAutomaticFire": {
-                            "type": "boolean"
-                        },
                         "enableScoping": {
                             "type": "boolean"
                         }
@@ -38414,6 +38760,9 @@
                     "additionalProperties": false,
                     "properties": {
                         "secondaryFireKb%": {
+                            "type": "number"
+                        },
+                        "secondaryFireCooldown%": {
                             "type": "number"
                         },
                         "enableMelee": {
@@ -38493,9 +38842,6 @@
                         },
                         "enableSecondaryFire": {
                             "type": "boolean"
-                        },
-                        "secondaryFireCooldown%": {
-                            "type": "number"
                         }
                     }
                 },
@@ -38510,6 +38856,9 @@
                             "type": "number"
                         },
                         "ability1Kb%": {
+                            "type": "number"
+                        },
+                        "secondaryFireRechargeRate%": {
                             "type": "number"
                         },
                         "enableMelee": {
@@ -38585,9 +38934,6 @@
                             "type": "boolean"
                         },
                         "secondaryFireCooldown%": {
-                            "type": "number"
-                        },
-                        "secondaryFireRechargeRate%": {
                             "type": "number"
                         }
                     }
@@ -39667,6 +40013,9 @@
                         "ability1Distance%": {
                             "type": "number"
                         },
+                        "enableSecondaryFire": {
+                            "type": "boolean"
+                        },
                         "enableMelee": {
                             "type": "boolean"
                         },
@@ -39734,9 +40083,6 @@
                             "type": "number"
                         },
                         "enableUlt": {
-                            "type": "boolean"
-                        },
-                        "enableSecondaryFire": {
                             "type": "boolean"
                         }
                     }
@@ -41518,6 +41864,9 @@
                                 "thornVolley"
                             ]
                         },
+                        "ability1Cooldown%": {
+                            "type": "number"
+                        },
                         "enableMelee": {
                             "type": "boolean"
                         },
@@ -41574,9 +41923,6 @@
                         },
                         "enableAbility1": {
                             "type": "boolean"
-                        },
-                        "ability1Cooldown%": {
-                            "type": "number"
                         },
                         "enableAbility2": {
                             "type": "boolean"
@@ -43375,6 +43721,90 @@
                     }
                 },
                 "doctrine": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                        "enableMelee": {
+                            "type": "boolean"
+                        },
+                        "enableSpawningWithUlt": {
+                            "type": "boolean"
+                        },
+                        "damageDealt%": {
+                            "type": "number"
+                        },
+                        "damageReceived%": {
+                            "type": "number"
+                        },
+                        "healingDealt%": {
+                            "type": "number"
+                        },
+                        "healingReceived%": {
+                            "type": "number"
+                        },
+                        "health%": {
+                            "type": "number"
+                        },
+                        "jumpVerticalSpeed%": {
+                            "type": "number"
+                        },
+                        "movementGravity%": {
+                            "type": "number"
+                        },
+                        "movementSpeed%": {
+                            "type": "number"
+                        },
+                        "projectileGravity%": {
+                            "type": "number"
+                        },
+                        "projectileSpeed%": {
+                            "type": "number"
+                        },
+                        "enableHeadshotsOnly": {
+                            "type": "boolean"
+                        },
+                        "enablePrimaryFire": {
+                            "type": "boolean"
+                        },
+                        "ammoClipSize%": {
+                            "type": "number"
+                        },
+                        "enableInfiniteAmmo": {
+                            "type": "boolean"
+                        },
+                        "passiveHealthRegen": {
+                            "type": "boolean"
+                        },
+                        "enableRolePassive": {
+                            "type": "boolean"
+                        },
+                        "enableAbility1": {
+                            "type": "boolean"
+                        },
+                        "ability1Cooldown%": {
+                            "type": "number"
+                        },
+                        "enableAbility2": {
+                            "type": "boolean"
+                        },
+                        "ability2Cooldown%": {
+                            "type": "number"
+                        },
+                        "ultGen%": {
+                            "type": "number"
+                        },
+                        "combatUltGen%": {
+                            "type": "number"
+                        },
+                        "passiveUltGen%": {
+                            "type": "number"
+                        },
+                        "enableUlt": {
+                            "type": "boolean"
+                        }
+                    }
+                },
+                "hudson": {
                     "type": "object",
                     "additionalProperties": false,
                     "properties": {
